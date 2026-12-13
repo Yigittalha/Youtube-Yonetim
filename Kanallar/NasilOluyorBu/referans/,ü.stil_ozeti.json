@@ -1,0 +1,18 @@
+{
+ "dosya": ",ü.mp4",
+ "olusturma": "2026-12-13T17:35:42",
+ "sure_sn": 46.5,
+ "cozunurluk": "720x1280",
+ "dikey": true,
+ "ses_var": true,
+ "kesme_sayisi": 27,
+ "ortalama_plan_suresi_sn": 1.66,
+ "dakikada_kesme": 34.8,
+ "ilk_3sn": {
+  "kesme_sayisi": 0,
+  "ilk_kesme_sn": 3.37,
+  "kenar_yogunlugu": 22.24
+ },
+ "yazi_yogunlugu_tahmini": 11.61,
+ "not": "Kesme: ffmpeg sahne skoru > 0.30. Yazı yoğunluğu OCR değil, kenar yoğunluğuna dayalı yaklaşık değerdir (yüksek = daha çok yazı/çizgi/grafik). Videodan içerik saklanmadı."
+}

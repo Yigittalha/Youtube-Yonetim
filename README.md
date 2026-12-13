@@ -69,7 +69,7 @@ Kurulmazsa panelde "OTOMATİK YÜKLE" düğmesi pasif kalır; manuel yükleme he
 2. https://console.cloud.google.com → yeni proje (örn. "kanal-paneli").
 3. **APIs & Services → Library → "YouTube Data API v3" → Enable.**
 4. **OAuth consent screen**: User type *External*, uygulama adı ver, kendi e-postanı ekle;
-   **Scopes**: `.../auth/youtube.upload` ekle; **Test users**: videoyu yükleyecek Google hesabını ekle
+   **Scopes**: `.../auth/youtube.upload` ve `.../auth/youtube.readonly` ekle; **Test users**: videoyu yükleyecek Google hesabını ekle
    (kanalda Yönetici/Sahip olan hesap). Uygulama "Testing" modunda kalabilir.
 5. **Credentials → Create credentials → OAuth client ID → Application type: Desktop app** → JSON'u indir.
 6. İndirilen dosyayı **`panel/client_secret.json`** olarak kaydet.
@@ -77,7 +77,7 @@ Kurulmazsa panelde "OTOMATİK YÜKLE" düğmesi pasif kalır; manuel yükleme he
    **doğru kanalı** seç. Onaydan sonra `panel/token.json` oluşur (sonraki yüklemelerde tekrar sorulmaz).
 
 Notlar:
-- Panel yalnızca `youtube.upload` yetkisi ister; video her zaman **private** yüklenir, "çocuklara yönelik değil"
+- Panel yalnızca `youtube.upload` (yükleme) ve `youtube.readonly` (Takvim → "YouTube'dan eşitle": planlı/yayında durumu ve saati) yetkisi ister; video her zaman **private** yüklenir, "çocuklara yönelik değil"
   işaretlenir, yayına almak sana kalır. Her yüklemeden önce onay penceresi çıkar; toplu yükleme yoktur.
 - Google, doğrulanmamış (denetimden geçmemiş) API projelerinden yüklenen videoları kendiliğinden gizli
   tutabilir — bu panel zaten gizli yüklediği için sorun değildir; yayına almadan önce Studio'da kontrol et.

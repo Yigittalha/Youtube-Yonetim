@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS performans(
 CREATE TABLE IF NOT EXISTS tutma(id INTEGER PRIMARY KEY, video TEXT, tarih TEXT, dosya TEXT, noktalar TEXT);
 CREATE TABLE IF NOT EXISTS yapilacaklar(id INTEGER PRIMARY KEY, metin TEXT, yapildi INTEGER DEFAULT 0, tarih TEXT);
 CREATE TABLE IF NOT EXISTS ayarlar(anahtar TEXT PRIMARY KEY, deger TEXT);
+CREATE TABLE IF NOT EXISTS takvim_el(id INTEGER PRIMARY KEY, tarih TEXT, saat TEXT, baslik TEXT, eklendi TEXT);
 """
 
 app = FastAPI(title="YouTube Yönetim Paneli")
@@ -69,7 +70,10 @@ async def sadece_yerel(request: Request, call_next):
         origin = request.headers.get("origin")
         if origin and origin not in {"http://" + h for h in izinli}:
             return JSONResponse({"detail": "Yabancı kaynaktan istek reddedildi"}, status_code=403)
-    return await call_next(request)
+    yanit = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        yanit.headers["Cache-Control"] = "no-cache"  # panel güncellenince tarayıcı eski app.js/style.css'i göstermesin
+    return yanit
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -108,6 +112,8 @@ def db(k):
     c = sqlite3.connect(kdir(k) / "panel.db")
     c.row_factory = sqlite3.Row
     c.executescript(SCHEMA)
+    if "plan_kilit" not in {r[1] for r in c.execute("PRAGMA table_info(videolar)")}:
+        c.execute("ALTER TABLE videolar ADD COLUMN plan_kilit INTEGER DEFAULT 0")  # 1 = tarihi kullanıcı verdi, otomatik plan dokunmaz
     try:
         yield c
         c.commit()
@@ -140,6 +146,11 @@ def paket_oku(p: Path):
 
 def senkron(k, c):
     """videolar/ klasörlerini veritabanıyla eşitle (yeni klasör → kayıt; mp4 geldiyse durum ilerler)."""
+    # YouTube'a yüklenmiş videolar (YouTube'daki gibi): planlanan gün+saat gelmediyse "planlandı" (yuklendi), gelince "yayınlandı"
+    simdi_dk = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    c.execute("UPDATE videolar SET yayin_tarihi=plan_tarih, durum=CASE WHEN plan_tarih || ' ' || COALESCE(plan_saat, '00:00') <= ? "
+              "THEN 'yayinlandi' ELSE 'yuklendi' END "
+              "WHERE url IS NOT NULL AND plan_tarih IS NOT NULL AND durum IN ('yuklendi','yayinlandi')", (simdi_dk,))
     for p in sorted((kdir(k) / "videolar").iterdir()):
         if not p.is_dir():
             continue
@@ -290,7 +301,7 @@ def api_video(k: str, v: str):
     r["klasor"] = str(vd.resolve())
     r["adimlar"] = YUKLEME_ADIMLARI
     r["ozgunluk_maddeleri"] = OZGUNLUK
-    r["api"] = youtube_api.durum()
+    r["api"] = youtube_api.durum(k)
     r["paket"] = json_oku(vd / "paket.json")
     return r
 
@@ -305,6 +316,9 @@ def api_video_guncelle(k: str, v: str, body: dict):
         for a in ALANLAR:
             if a in body:
                 c.execute(f"UPDATE videolar SET {a}=?, guncelleme=? WHERE id=?", (body[a] or None, simdi(), v))
+        if "kilit" in body or "plan_tarih" in body or "plan_saat" in body:
+            kilit = bool(body.get("kilit", True))
+            c.execute("UPDATE videolar SET plan_kilit=? WHERE id=?", (int(kilit), v))
     return {"ok": True}
 
 
@@ -380,10 +394,42 @@ def api_yuklendi(k: str, v: str, body: dict):
     if not m:
         raise HTTPException(400, "Geçerli bir YouTube linki değil")
     with db(k) as c:
-        video_al(c, v)
-        c.execute("UPDATE videolar SET durum='yayinlandi', video_id=?, url=?, yayin_tarihi=?, guncelleme=? WHERE id=?",
-                  (m.group(1), url, dt.date.today().isoformat(), simdi(), v))
+        r = video_al(c, v)
+        bugun = dt.date.today().isoformat()
+        tarih = body.get("tarih") or r["plan_tarih"] or bugun  # Studio'da planlıysa yayın tarihi o gün
+        c.execute("UPDATE videolar SET durum='yuklendi', video_id=?, url=?, yayin_tarihi=?, plan_tarih=?, guncelleme=? WHERE id=?",
+                  (m.group(1), url, tarih, tarih, simdi(), v))
+        senkron(k, c)  # gün+saat geçtiyse "yayınlandı"ya geçer
     return {"ok": True, "video_id": m.group(1)}
+
+
+@app.post("/api/{k}/youtube/esitle")
+def api_youtube_esitle(k: str):
+    """Resmi API'den (salt okuma) yüklenmiş videoların gerçek durumunu al: gizli/planlı/herkese açık, planlanan saat."""
+    hz = youtube_api.durum(k)
+    if not hz["hazir"]:
+        raise HTTPException(400, hz["neden"])
+    with db(k) as c:
+        vids = {r["video_id"]: r["id"] for r in c.execute("SELECT id, video_id FROM videolar WHERE video_id IS NOT NULL")}
+        if not vids:
+            return {"ok": True, "videolar": []}
+        try:
+            bilgi = youtube_api.durumlar(list(vids), k)
+        except Exception as e:  # noqa: BLE001
+            raise HTTPException(502, f"YouTube API: {e}")
+        out = []
+        for yid, b in bilgi.items():
+            v = vids[yid]
+            if b.get("yayin"):  # planlı ya da yayınlanmış: gün + saat YouTube'dakiyle aynı olsun
+                c.execute("UPDATE videolar SET plan_tarih=?, plan_saat=?, plan_kilit=1, guncelleme=? WHERE id=?",
+                          (b["yayin"][:10], b["yayin"][11:16], simdi(), v))
+            if b.get("baslik"):  # başlık Studio'da değiştiyse panel de aynısını göstersin
+                c.execute("UPDATE videolar SET baslik=? WHERE id=?", (b["baslik"], v))
+            if b["gorunurluk"] == "public":
+                c.execute("UPDATE videolar SET durum='yayinlandi' WHERE id=?", (v,))
+            out.append({"video": v, **b})
+        senkron(k, c)
+    return {"ok": True, "videolar": out}
 
 
 @app.post("/api/{k}/video/{v}/api-yukle")
@@ -391,7 +437,7 @@ def api_yukle(k: str, v: str, body: dict):
     """Resmi YouTube Data API ile TEK video, gizli olarak. Onay olmadan çalışmaz."""
     if body.get("onay") is not True:
         raise HTTPException(400, "Onay gerekli")
-    st = youtube_api.durum()
+    st = youtube_api.durum(k)
     if not st["hazir"]:
         raise HTTPException(400, st["neden"])
     with db(k) as c:
@@ -405,7 +451,7 @@ def api_yukle(k: str, v: str, body: dict):
         raise HTTPException(409, "Başka bir yükleme sürüyor")
     try:
         vid = youtube_api.yukle(kdir(k) / "videolar" / v / dosya, r["baslik"] or v, r["aciklama"] or "",
-                                [t.strip() for t in (r["etiketler"] or "").split(",") if t.strip()])
+                                [t.strip() for t in (r["etiketler"] or "").split(",") if t.strip()], kanal=k)
     finally:
         _yukleme_kilidi.release()
     with db(k) as c:
@@ -522,13 +568,14 @@ def api_takvim(k: str):
     with db(k) as c:
         senkron(k, c)
         vids = [dict(r) for r in c.execute(
-            "SELECT id, baslik, durum, plan_tarih, plan_saat FROM videolar WHERE durum!='arsiv' ORDER BY plan_tarih IS NULL, plan_tarih, id")]
+            "SELECT id, baslik, durum, plan_tarih, plan_saat, plan_kilit FROM videolar WHERE durum!='arsiv' ORDER BY plan_tarih IS NULL, plan_tarih, id")]
         ay = ayarlar_oku(c)
-    return {"videolar": vids, "fikirler": havuz_oku(k), "ayarlar": ay,
+        el = [dict(r) for r in c.execute("SELECT * FROM takvim_el ORDER BY tarih, saat")]
+    return {"videolar": vids, "fikirler": havuz_oku(k), "ayarlar": ay, "el_eklenen": el,
             "claude_plan": json_oku(kdir(k) / "kanal" / "yayin_plani.json")}
 
 
-VARSAYILAN_AYAR = {"yayin_gunleri": [0, 2, 4], "yayin_saati": "19:00", "oto_plan": True}
+VARSAYILAN_AYAR = {"yayin_gunleri": [0, 2, 4], "yayin_saati": "19:00", "oto_plan": True, "plan_iptal": []}
 
 
 def ayarlar_oku(c):
@@ -552,6 +599,38 @@ def api_ayarlar(k: str, body: dict):
             c.execute("REPLACE INTO ayarlar VALUES('yayin_saati', ?)", (json.dumps(body["yayin_saati"]),))
         if "oto_plan" in body:
             c.execute("REPLACE INTO ayarlar VALUES('oto_plan', ?)", (json.dumps(bool(body["oto_plan"])),))
+    return {"ok": True}
+
+
+@app.post("/api/{k}/takvim/ekle")
+def api_takvim_ekle(k: str, body: dict):
+    """Henüz videosu olmayan bir fikri / notu takvime elle koy."""
+    tarih, saat, ad = body.get("tarih") or "", body.get("saat") or "", (body.get("baslik") or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", tarih) or not re.fullmatch(r"(\d{2}:\d{2})?", saat) or not ad:
+        raise HTTPException(400, "Tarih ve başlık gerekli")
+    with db(k) as c:
+        c.execute("INSERT INTO takvim_el(tarih, saat, baslik, eklendi) VALUES(?,?,?,?)", (tarih, saat or None, ad[:200], simdi()))
+    return {"ok": True}
+
+
+@app.post("/api/{k}/takvim/el/{i}/kaldir")
+def api_takvim_el_kaldir(k: str, i: int):
+    with db(k) as c:
+        c.execute("DELETE FROM takvim_el WHERE id=?", (i,))
+    return {"ok": True}
+
+
+@app.post("/api/{k}/takvim/iptal")
+def api_takvim_iptal(k: str, body: dict):
+    """Claude planındaki (videosu olmayan) bir öneriyi takvimden gizle / geri getir. Plan ajanı bunu görür."""
+    anahtar = (body.get("anahtar") or "").strip()[:300]
+    if not anahtar:
+        raise HTTPException(400, "anahtar gerekli")
+    with db(k) as c:
+        iptal = [x for x in ayarlar_oku(c)["plan_iptal"] if x != anahtar]
+        if body.get("iptal", True):
+            iptal.append(anahtar)
+        c.execute("REPLACE INTO ayarlar VALUES('plan_iptal', ?)", (json.dumps(iptal[-200:], ensure_ascii=False),))
     return {"ok": True}
 
 
@@ -587,7 +666,8 @@ def plan_uygula(k, secilen=None, ayar=True):
                 continue
             if re.fullmatch(r"\d{4}-\d{2}-\d{2}", o.get("tarih") or "") and \
                re.fullmatch(r"(\d{2}:\d{2})?", o.get("saat") or ""):
-                n += c.execute("UPDATE videolar SET plan_tarih=?, plan_saat=?, guncelleme=? WHERE id=? AND durum!='yayinlandi'",
+                n += c.execute("UPDATE videolar SET plan_tarih=?, plan_saat=?, guncelleme=? "
+                               "WHERE id=? AND durum!='yayinlandi' AND COALESCE(plan_kilit,0)=0",
                                (o["tarih"], o.get("saat") or None, simdi(), v)).rowcount
         ao = plan.get("ayar_onerisi")
         if ayar and isinstance(ao, dict):
@@ -783,7 +863,11 @@ def baglam(k, tur, v):
                   for x in c.execute("SELECT * FROM kanca_testleri ORDER BY id DESC LIMIT 10")]
             ay = {a: b for a, b in ayarlar_oku(c).items() if a in ("yayin_gunleri", "yayin_saati")}
             onceki = json_oku(kdir(k) / "kanal" / "yayin_plani.json")
-            return json.dumps({"videolar": vids, "kanca_testleri": kt, "yayin_duzeni": ay,
+            kul = {"elle_tarih_verilen_videolar": [{"id": x["id"], "plan_tarih": x["plan_tarih"]}
+                                                    for x in c.execute("SELECT * FROM videolar WHERE plan_kilit=1 AND durum!='arsiv'")],
+                   "elle_eklenen": [{"tarih": x["tarih"], "baslik": x["baslik"]} for x in c.execute("SELECT * FROM takvim_el")],
+                   "iptal_edilen_oneriler": ayarlar_oku(c)["plan_iptal"]}
+            return json.dumps({"videolar": vids, "kanca_testleri": kt, "yayin_duzeni": ay, "kullanici_takvimi": kul,
                                "onceki_plan": {a: (onceki or {}).get(a) for a in ("olusturma", "durum_ozeti", "taktik")},
                                "bugun": dt.date.today().isoformat(), "gun_numaralari": "0=Pazartesi ... 6=Pazar"},
                               ensure_ascii=False, indent=1)

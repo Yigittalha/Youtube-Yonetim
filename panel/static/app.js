@@ -5,7 +5,7 @@ const main = $('#main');
 let K = localStorage.getItem('kanal');
 
 const DURUM_AD = {fikir: 'Fikir', senaryo: 'Senaryo', uretildi: 'Üretildi', yuklemeye_hazir: 'Yüklemeye hazır',
-  yuklendi: 'Yüklendi (gizli)', yayinlandi: 'Yayınlandı'};
+  yuklendi: 'Planlandı', yayinlandi: 'Yayınlandı'};
 const ETIKET_AD = {kanca: 'Kanca', tempo: 'Tempo', gorsel: 'Görsel', ses: 'Ses'};
 const GUN_AD = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 
@@ -189,7 +189,7 @@ async function pVideolar() {
     const hazirlik = Object.keys(d.ozgunluk).filter(k => v.ozgunluk[k]).length;
     const sag = v.puan_ort != null ? `<span class="puan">★ ${v.puan_ort}</span>` : '';
     return `<a class="oge" href="#/video/${enc(v.id)}"><span class="ikon d-${v.durum}">${esc(v.id.slice(0, 2))}</span><div class="ad"><b>${esc(v.baslik || v.id)}</b>
-      <span>${esc(v.id)} · ${v.dosyalar.length ? 'video hazır' : 'video yok'} · özgünlük ${hazirlik}/${Object.keys(d.ozgunluk).length}${v.plan_tarih ? ' · yayın ' + tarihTR(v.plan_tarih) : ''}</span></div>
+      <span>${esc(v.id)} · ${v.dosyalar.length ? 'video hazır' : 'video yok'} · özgünlük ${hazirlik}/${Object.keys(d.ozgunluk).length}${v.plan_tarih ? ' · ' + (v.durum === 'yayinlandi' ? 'yayınlandı ' : 'yayın ') + tarihTR(v.plan_tarih) + (v.plan_saat ? ' ' + v.plan_saat : '') : ''}</span></div>
       ${sag}${rozet(v.durum)}<span class="ok">›</span></a>`;
   };
   main.innerHTML = baslik('Videolar', 'Bir videoya tıkla: izle, puanla, yüklemeye hazırla.') +
@@ -427,56 +427,79 @@ async function pTakvim() {
   const ay = d.ayarlar, plan = d.claude_plan;
   const bekleyen = d.fikirler.filter(f => !/yayında/i.test(f.durum));
   const vidAd = Object.fromEntries(d.videolar.map(v => [v.id, v]));
+  const iptaller = new Set(ay.plan_iptal || []);
+  const anahtar = o => `${o.tarih}|${o.fikir}`;
+  // Claude planındaki henüz videosu olmayan öneriler (iptal edilmemişler)
+  const planFikir = (plan?.oneriler || []).filter(o => !o.video && o.fikir && o.tarih);
   // 4 haftalık ızgara
   const bugun = new Date(), bas = new Date(bugun);
   bas.setDate(bugun.getDate() - (bugun.getDay() + 6) % 7);
   const gunler = Array.from({length: 28}, (_, i) => { const g = new Date(bas); g.setDate(bas.getDate() + i); return g; });
+  const x = (attr, val, ipucu) => `<button class="tx" ${attr}="${esc(val)}" title="${ipucu}">×</button>`;
   const izgara = gunler.map((g, i) => {
-    const iso = isoGun(g), vs = d.videolar.filter(v => v.plan_tarih === iso);
-    const yayinGunu = ay.yayin_gunleri.includes((g.getDay() + 6) % 7);
+    const iso = isoGun(g), yayinGunu = ay.yayin_gunleri.includes((g.getDay() + 6) % 7);
+    const vs = d.videolar.filter(v => v.plan_tarih === iso).map(v => `<div class="v d-${v.durum}">
+        <a href="#/video/${enc(v.id)}">${v.plan_kilit ? '<span title="Tarihi sen verdin; otomatik plan dokunmaz">📌</span> ' : ''}${esc(v.plan_saat || '')} ${esc(v.baslik || v.id)}</a>
+        ${v.durum !== 'yayinlandi' ? x('data-vi', v.id, 'Takvimden çıkar') : ''}</div>`);
+    const el = d.el_eklenen.filter(e => e.tarih === iso).map(e => `<div class="v el"><span>📌 ${esc(e.saat || '')} ${esc(e.baslik)}</span>${x('data-el', e.id, 'Kaldır')}</div>`);
+    const pf = planFikir.filter(o => o.tarih === iso && !iptaller.has(anahtar(o))).map(o => `<div class="v oneri" title="Claude önerisi, video henüz yok">
+        <span>${esc(o.saat || '')} ${esc(o.fikir)}</span>${x('data-pi', anahtar(o), 'Bu öneriyi iptal et')}</div>`);
     return `<div class="tgun ${iso === isoGun(bugun) ? 'bugun' : ''} ${yayinGunu ? 'yayin' : ''} ${g < new Date(isoGun(bugun)) ? 'gecmis' : ''}">
-      <b>${g.getDate()}${i === 0 || g.getDate() === 1 ? ' ' + g.toLocaleDateString('tr-TR', {month: 'short'}) : ''}</b>
-      ${vs.map(v => `<a class="v d-${v.durum}" href="#/video/${enc(v.id)}">${esc(v.plan_saat || '')} ${esc(v.baslik || v.id)}</a>`).join('')}</div>`;
+      <b>${g.getDate()}${i === 0 || g.getDate() === 1 ? ' ' + g.toLocaleDateString('tr-TR', {month: 'short'}) : ''}
+        <button class="tarti" data-gunsec="${iso}" title="Bu güne ekle">+</button></b>${vs.join('')}${el.join('')}${pf.join('')}</div>`;
   }).join('');
+  const iptalListe = planFikir.filter(o => iptaller.has(anahtar(o)));
+  // Claude planı: kapanır kartlar
   const uyg = ay.plan_uygulandi;
   const uygulandi = uyg && plan && uyg.plan === plan.olusturma;
   const GUNLER_UZUN = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
   const ao = plan?.ayar_onerisi;
-  const planKart = plan && plan.oneriler?.length ? `<div class="kart claude"><h2><span>${CLAUDE} Claude'un planı</span>
-      <small>${tarihTR(plan.olusturma)} ${uygulandi ? '· <b style="color:var(--yesil)">takvime işlendi</b>' : ''}</small></h2>
-    ${plan.durum_ozeti ? `<p style="margin:0 0 12px">${esc(plan.durum_ozeti)}</p>` : ''}
-    ${plan.taktik?.length ? `<div class="taktikler">${plan.taktik.map(x => `<div class="taktik"><b>${esc(x.degisiklik)}</b>
-        <span>${esc(x.neden || '')}</span>${x.veri ? `<span class="cip">${esc(x.veri)}</span>` : ''}</div>`).join('')}</div>` : ''}
-    ${plan.seri_durumu?.length ? `<div class="olcumler">${plan.seri_durumu.map(s => `<div><span class="kucuk muted">${esc(s.seri)}</span>
-        <b>bu hafta ${esc(s.bu_hafta_gun ?? '—')} gün</b><span class="kucuk muted">${s.yayinlanan ? `${s.yayinlanan} yayında · medyan ${esc(s.medyan_goruntulenme ?? '—')}` : 'veri yok'} — ${esc(s.neden || '')}</span></div>`).join('')}</div>` : ''}
+  const bolum = (ad, ic, acik = false) => ic ? `<details class="alt" ${acik ? 'open' : ''}><summary>${ad}</summary><div>${ic}</div></details>` : '';
+  const planKart = plan && plan.oneriler?.length ? `<details class="kart claude acilir"><summary><span>${CLAUDE} <b>Claude'un planı</b></span>
+      <small>${tarihTR(plan.olusturma)} · ${plan.oneriler.length} öneri ${uygulandi ? '· <b style="color:var(--yesil)">takvime işlendi</b>' : ''}</small></summary>
+    ${plan.durum_ozeti ? `<p style="margin:12px 0">${esc(plan.durum_ozeti)}</p>` : ''}
+    ${bolum(`Taktikler (${plan.taktik?.length || 0})`, plan.taktik?.length ? `<div class="taktikler">${plan.taktik.map(x => `<div class="taktik"><b>${esc(x.degisiklik)}</b>
+        <span>${esc(x.neden || '')}</span>${x.veri ? `<span class="cip">${esc(x.veri)}</span>` : ''}</div>`).join('')}</div>` : '')}
+    ${bolum(`Seriler (${plan.seri_durumu?.length || 0})`, plan.seri_durumu?.length ? `<div class="olcumler">${plan.seri_durumu.map(s => `<div><span class="kucuk muted">${esc(s.seri)}</span>
+        <b>bu hafta ${esc(s.bu_hafta_gun ?? '—')} gün</b><span class="kucuk muted">${s.yayinlanan ? `${s.yayinlanan} yayında · medyan ${esc(s.medyan_goruntulenme ?? '—')}` : 'veri yok'} — ${esc(s.neden || '')}</span></div>`).join('')}</div>` : '')}
+    ${bolum(`Önerilen sıra (${plan.oneriler.length})`, `
     ${ao && (ao.yayin_gunleri || ao.yayin_saati) ? `<div class="not"><span><b>Yayın düzeni önerisi:</b> ${(ao.yayin_gunleri || []).map(g => GUNLER_UZUN[g]).join(', ')} ${esc(ao.yayin_saati || '')} — ${esc(ao.neden || '')}</span></div>` : ''}
     <table><thead><tr><th style="width:30px"><input type="checkbox" id="pTum" checked></th><th>Gün</th><th>Video</th><th>Seri</th><th>Format</th><th>Neden</th></tr></thead><tbody>
-    ${plan.oneriler.map(o => `<tr><td>${o.video ? `<input type="checkbox" data-pv="${esc(o.video)}" checked>` : ''}</td>
+    ${plan.oneriler.map(o => `<tr class="${!o.video && iptaller.has(anahtar(o)) ? 'iptal' : ''}"><td>${o.video ? `<input type="checkbox" data-pv="${esc(o.video)}" checked>` : ''}</td>
       <td style="white-space:nowrap"><b>${['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'][new Date(o.tarih + 'T12:00').getDay()]}</b> ${tarihTR(o.tarih)} ${esc(o.saat || '')}</td>
-      <td><b>${esc(o.video ? (vidAd[o.video]?.baslik || o.video) : o.fikir)}</b><br><span class="kucuk muted">${esc(o.hazirlik || (o.video ? '' : 'henüz üretilmedi'))}</span></td>
+      <td><b>${esc(o.video ? (vidAd[o.video]?.baslik || o.video) : o.fikir)}</b><br><span class="kucuk muted">${esc(o.hazirlik || (o.video ? '' : 'henüz üretilmedi'))}${o.video && vidAd[o.video]?.plan_kilit ? ' · 📌 tarihini sen verdin, değişmez' : ''}</span></td>
       <td class="kucuk">${esc(o.seri || '—')}</td>
       <td><span class="cip">${o.format === 'uzun' ? 'Uzun' : 'Short'}</span></td>
       <td class="kucuk muted">${esc(o.neden || '')}</td></tr>`).join('')}</tbody></table>
     ${plan.not ? `<p class="kucuk muted">${esc(plan.not)}</p>` : ''}
     <p class="satir" style="margin:12px 0 0"><button class="${uygulandi ? '' : 'ana'}" id="planUygula">${uygulandi ? 'Yeniden işle' : 'Seçilenleri takvime işle'}</button>
-      ${ao ? '<label class="kontrol" style="margin:0"><input type="checkbox" id="ayarDa" checked> <span>yayın düzeni önerisini de uygula</span></label>' : ''}</p></div>` : '';
-  main.innerHTML = baslik('Takvim', 'Yayın günlerini belirle, videoları yerleştir.',
-    `<button id="dagit">Boş günlere dağıt</button>${claudeDugme('claudePlan', 'Claude ile planla', 'plan')}`) + `
-  <div class="kart"><h2>Yayın düzeni <small>"Boş günlere dağıt" ve Claude bu düzeni kullanır</small></h2>
-    <label class="anahtar"><input type="checkbox" id="otoPlan" ${ay.oto_plan !== false ? 'checked' : ''}><span class="kaydirici"></span>
-      <span><b>Otomatik planlama</b><br><span class="muted kucuk">Yeni performans verisi girilince Claude önce videoyu analiz eder, sonra planı yeniler ve takvime işler; veri yoksa haftada bir yeniler. Tutmayan şeylerde taktik değiştirir, gerekçesini aşağıda yazar. Hiçbir şey yayınlanmaz.</span></span></label>
-    <div class="satir" style="margin-top:14px"><div class="gun-sec">${GUN_AD.map((g, i) => `<button data-gun="${i}" class="${ay.yayin_gunleri.includes(i) ? 'on' : ''}">${g}</button>`).join('')}</div>
-      <input type="time" id="ySaat" value="${esc(ay.yayin_saati)}"><button id="ayKaydet">Kaydet</button></div></div>
+      ${ao ? '<label class="kontrol" style="margin:0"><input type="checkbox" id="ayarDa" checked> <span>yayın düzeni önerisini de uygula</span></label>' : ''}</p>`)}
+    </details>` : '';
+  const secenek = [...d.videolar.filter(v => v.durum !== 'yayinlandi').map(v => `<option value="v:${esc(v.id)}">🎬 ${esc(v.baslik || v.id)}</option>`),
+    ...bekleyen.map(f => `<option value="f:${esc(f.fikir)}">💡 ${esc(f.no)} · ${esc(f.fikir)}</option>`)].join('');
+  main.innerHTML = baslik('Takvim', 'Yayın günlerini belirle, videoları yerleştir. 📌 = senin kararın, otomatik plan dokunmaz.',
+    `<button id="ytEsitle" title="Resmi YouTube API ile (salt okuma) planlı/yayında durumunu ve saatini alır">↻ YouTube'dan eşitle</button><button id="dagit">Boş günlere dağıt</button>${claudeDugme('claudePlan', 'Claude ile planla', 'plan')}`) + `
+  <div class="kart"><h2>Önümüzdeki 4 hafta <small>günün yanındaki + ile ekle, × ile çıkar</small></h2>
+    <div class="takvim-bas">${GUN_AD.map(g => `<span>${g}</span>`).join('')}</div><div class="takvim">${izgara}</div>
+    <form id="ekleForm" class="satir ekle-form"><b>Takvime ekle</b>
+      <select id="ekSec"><option value="">— video veya fikir seç —</option>${secenek}<option value="yaz">✏️ Başka (kendim yazayım)</option></select>
+      <input type="text" id="ekYaz" placeholder="Başlık / not" style="display:none">
+      <input type="date" id="ekTarih" required><input type="time" id="ekSaat" value="${esc(ay.yayin_saati)}"><button class="ana">Ekle</button></form>
+    ${iptalListe.length ? `<p class="kucuk muted" style="margin:10px 0 0">İptal ettiğin öneriler: ${iptalListe.map(o => `<span class="cip">${tarihTR(o.tarih)} · ${esc(o.fikir)} <button class="tx" data-geri="${esc(anahtar(o))}" title="Geri getir">↺</button></span>`).join(' ')}</p>` : ''}</div>
   ${planKart}
-  <div class="kart"><h2>Önümüzdeki 4 hafta</h2>
-    <div class="takvim-bas">${GUN_AD.map(g => `<span>${g}</span>`).join('')}</div><div class="takvim">${izgara}</div></div>
-  <div class="kart"><h2>Videolar <small>değişiklik anında kaydedilir</small></h2><table><thead><tr><th>Video</th><th>Durum</th><th style="width:170px">Gün</th><th style="width:130px">Saat</th></tr></thead><tbody>
+  <details class="kart acilir"><summary><b>Yayın düzeni</b><small>${ay.yayin_gunleri.map(g => GUN_AD[g]).join(', ')} · ${esc(ay.yayin_saati)} · otomatik planlama ${ay.oto_plan !== false ? 'açık' : 'kapalı'}</small></summary>
+    <label class="anahtar" style="margin-top:12px"><input type="checkbox" id="otoPlan" ${ay.oto_plan !== false ? 'checked' : ''}><span class="kaydirici"></span>
+      <span><b>Otomatik planlama</b><br><span class="muted kucuk">Yeni performans verisi girilince Claude önce videoyu analiz eder, sonra planı yeniler ve takvime işler; veri yoksa haftada bir yeniler. 📌 işaretli (senin verdiğin) tarihlere dokunmaz, iptal ettiklerini tekrar önermez. Hiçbir şey yayınlanmaz.</span></span></label>
+    <div class="satir" style="margin-top:14px"><div class="gun-sec">${GUN_AD.map((g, i) => `<button data-gun="${i}" class="${ay.yayin_gunleri.includes(i) ? 'on' : ''}">${g}</button>`).join('')}</div>
+      <input type="time" id="ySaat" value="${esc(ay.yayin_saati)}"><button id="ayKaydet">Kaydet</button></div></details>
+  <details class="kart acilir"><summary><b>Videolar</b><small>${d.videolar.length} video · tarih/saat değişikliği anında kaydedilir</small></summary><table style="margin-top:10px"><thead><tr><th>Video</th><th>Durum</th><th style="width:160px">Gün</th><th style="width:120px">Saat</th><th>Plan</th></tr></thead><tbody>
     ${d.videolar.map(v => `<tr><td><b>${esc(v.baslik || v.id)}</b></td><td>${rozet(v.durum)}</td>
       <td><input type="date" data-v="${esc(v.id)}" data-a="plan_tarih" value="${esc(v.plan_tarih || '')}"></td>
-      <td><input type="time" data-v="${esc(v.id)}" data-a="plan_saat" value="${esc(v.plan_saat || '')}"></td></tr>`).join('')}</tbody></table></div>
-  <div class="kart"><h2>Sıradaki fikirler <small>fikirler/havuz.md</small></h2><div class="liste">
+      <td><input type="time" data-v="${esc(v.id)}" data-a="plan_saat" value="${esc(v.plan_saat || '')}"></td>
+      <td class="kucuk">${v.durum === 'yayinlandi' ? '—' : v.plan_kilit ? `📌 senin kararın <button class="kucuk" data-serbest="${esc(v.id)}">Otomatiğe bırak</button>` : 'otomatik'}</td></tr>`).join('')}</tbody></table></details>
+  <details class="kart acilir"><summary><b>Sıradaki fikirler</b><small>${bekleyen.length} fikir · fikirler/havuz.md</small></summary><div class="liste" style="margin-top:10px">
     ${bekleyen.map(f => `<div class="oge"><span class="ikon">${esc(f.no)}</span><div class="ad"><b>${esc(f.fikir)}</b><span>${esc(f.aci)}</span></div>
-      <span class="rozet ${/kayıt|yap/i.test(f.durum) ? 'r-senaryo' : 'r-fikir'}" title="${esc(f.durum)}">${esc(f.durum.split(/[\s(→—]/)[0] || '—')}</span></div>`).join('')}</div></div>`;
+      <span class="rozet ${/kayıt|yap/i.test(f.durum) ? 'r-senaryo' : 'r-fikir'}" title="${esc(f.durum)}">${esc(f.durum.split(/[\s(→—]/)[0] || '—')}</span></div>`).join('')}</div></details>`;
   $$('[data-gun]').forEach(b => b.onclick = () => b.classList.toggle('on'));
   $('#otoPlan').onchange = e => dene(async () => {
     await kapi('/ayarlar', {json: {oto_plan: e.target.checked}});
@@ -485,6 +508,11 @@ async function pTakvim() {
   $('#ayKaydet').onclick = () => dene(async () => {
     await kapi('/ayarlar', {json: {yayin_gunleri: $$('[data-gun].on').map(b => +b.dataset.gun), yayin_saati: $('#ySaat').value}});
     toast('Yayın düzeni kaydedildi'); pTakvim();
+  });
+  $('#ytEsitle').onclick = () => dene(async () => {
+    const r = await kapi('/youtube/esitle', {method: 'POST'});
+    toast(r.videolar.length ? r.videolar.map(v => `${v.video}: ${v.gorunurluk === 'public' ? 'yayında' : v.planli ? 'planlandı ' + v.yayin : v.gorunurluk}`).join(' · ') : 'Linki girilmiş video yok');
+    pTakvim();
   });
   $('#dagit').onclick = () => dene(async () => {
     const r = await kapi('/takvim/dagit', {method: 'POST'});
@@ -498,8 +526,25 @@ async function pTakvim() {
       toast(`${r.uygulanan} video takvime işlendi${r.ayar_degisti ? ', yayın düzeni güncellendi' : ''}`); pTakvim();
     });
   }
+  // elle düzenleme
+  $('#ekSec').onchange = e => { $('#ekYaz').style.display = e.target.value === 'yaz' ? '' : 'none'; };
+  $$('[data-gunsec]').forEach(b => b.onclick = () => { $('#ekTarih').value = b.dataset.gunsec; $('#ekSec').focus(); $('#ekleForm').scrollIntoView({block: 'center', behavior: 'smooth'}); });
+  $('#ekleForm').onsubmit = e => { e.preventDefault(); dene(async () => {
+    const s = $('#ekSec').value, tarih = $('#ekTarih').value, saat = $('#ekSaat').value;
+    if (!s) throw new Error('Video veya fikir seç');
+    if (s.startsWith('v:')) await kapi(`/video/${enc(s.slice(2))}`, {json: {plan_tarih: tarih, plan_saat: saat}});
+    else await kapi('/takvim/ekle', {json: {tarih, saat, baslik: s === 'yaz' ? $('#ekYaz').value : s.slice(2)}});
+    toast('Takvime eklendi 📌'); pTakvim();
+  }); };
+  $$('[data-vi]').forEach(b => b.onclick = () => dene(async () => {
+    await kapi(`/video/${enc(b.dataset.vi)}`, {json: {plan_tarih: '', plan_saat: ''}}); toast('Takvimden çıkarıldı; otomatik plan geri koymaz'); pTakvim();
+  }));
+  $$('[data-el]').forEach(b => b.onclick = () => dene(async () => { await kapi(`/takvim/el/${b.dataset.el}/kaldir`, {method: 'POST'}); toast('Kaldırıldı'); pTakvim(); }));
+  $$('[data-pi]').forEach(b => b.onclick = () => dene(async () => { await kapi('/takvim/iptal', {json: {anahtar: b.dataset.pi}}); toast('Öneri iptal edildi'); pTakvim(); }));
+  $$('[data-geri]').forEach(b => b.onclick = () => dene(async () => { await kapi('/takvim/iptal', {json: {anahtar: b.dataset.geri, iptal: false}}); toast('Geri getirildi'); pTakvim(); }));
+  $$('[data-serbest]').forEach(b => b.onclick = () => dene(async () => { await kapi(`/video/${enc(b.dataset.serbest)}`, {json: {kilit: false}}); toast('Artık otomatik plan yönetir'); pTakvim(); }));
   $$('input[data-v]').forEach(i => i.onchange = () => dene(async () => {
-    await kapi(`/video/${enc(i.dataset.v)}`, {json: {[i.dataset.a]: i.value}}); toast('Kaydedildi'); pTakvim();
+    await kapi(`/video/${enc(i.dataset.v)}`, {json: {[i.dataset.a]: i.value}}); toast('Kaydedildi 📌'); pTakvim();
   }));
 }
 

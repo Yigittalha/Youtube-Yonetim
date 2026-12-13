@@ -80,6 +80,8 @@ AJANLAR = {
                  "4) Seri bağlantılarına uy (havuz.md 'Bağlantı' sütunu; bir videonun sonunda 'sıradaki videoda...' sözü verilen video "
                  "hemen ardından gelmeli). Yayınlanmış videolara tarih verme. Henüz üretilmemiş videolar için video=null, fikir=... yaz.\n"
                  "5) Yayın günü/saati değişikliği gerekiyorsa ayar_onerisi'ne yaz.\n"
+                 "6) Kullanıcının elle yaptığı takvim kararlarına (bağlamdaki kullanici_takvimi) uy: elle tarih verilen videolara ve "
+                 "elle eklenen günlere dokunma, o günleri dolu say; iptal edilen önerileri ('tarih|fikir') tekrar önerme.\n"
                  "Sonucu şu şemayla geçerli JSON olarak {cikti_tam} dosyasına yaz:\n" + PLAN_SEMA,
         "baglam": "plan",
     },
