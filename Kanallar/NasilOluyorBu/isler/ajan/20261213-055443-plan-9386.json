@@ -1,0 +1,14 @@
+{
+ "id": "20261213-055443-plan-9386",
+ "ajan": "plan",
+ "ad": "Yayın planı",
+ "kanal": "NasilOluyorBu",
+ "video": null,
+ "girdi": "",
+ "cikti": "kanal/yayin_plani.json",
+ "durum": "bitti",
+ "baslangic": "2026-12-13T05:54:43",
+ "bitis": "2026-12-13T05:55:20",
+ "sonuc": "Yayın planını `Kanallar/NasilOluyorBu/kanal/yayin_plani.json` dosyasına yazdım ve dosyanın geçerli JSON olduğunu kontrol ettim. Panel ayarına göre yayın günleri Pazartesi, Çarşamba ve Cuma, saat 19:00.\n\n| Video | Tarih | Saat | Neden |\n|---|---|---|---|\n| 01-buzdolabi | Pzt 14 Aralık 2026 | 19:00 | Yüklemeye hazır tek video ve havuzda ilk sırada |\n| 02-asansor | Pzt 28 Aralık 2026 | 19:00 | Hâlâ senaryo aşamasında; kayıt ve animasyon için yaklaşık 2 hafta pay bıraktım |\n\n**Senin karar vermen gerekenler:**\n- **Klima (havuz #02):** Buzdolabının son cümlesi \"sıradaki videoda klimayı anlatacağım\" diyor. Klima en geç 16 veya 18 Aralık'a yetişmeli. Yetişmeyecekse buzdolabını da ertele.\n- **Otis (havuz #11):** Asansörün köprüsü bu hikâyeye bağlanıyor. Otis'in 30 Aralık'a yetişmesi gerekiyor, ama daha senaryosu bile yok.\n- **21–25 Aralık'taki boş günler:** Mikrodalga (#03) gibi başka videoya bağlı olmayan bir konuyla doldurulabilir. Ya da boş kalabilir.\n\n**Varsayımlar**\n- Kanalda henüz analiz verisi yok. Gün ve saati Studio verisinden değil, panel ayarından aldım.\n- Klima ve Otis görevdeki video listesinde olmadığı için onlara tarih vermedim, sadece yetişmeleri gereken günleri not ettim.\n- Asansör videosunun hazırlanmasının yaklaşık 2 hafta süreceğini tahmin ettim.\n- Kanalın \"ilk hafta 3–4 Short\" hedefi, elde tek hazır video olduğu için şu an tutturulamıyor.\n\nYayınlayalım mı, değiştirelim mi?",
+ "maliyet_usd": 0.3220412
+}

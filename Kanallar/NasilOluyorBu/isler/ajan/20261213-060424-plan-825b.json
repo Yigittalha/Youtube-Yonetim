@@ -1,0 +1,15 @@
+{
+ "id": "20261213-060424-plan-825b",
+ "ajan": "plan",
+ "ad": "Yayın planı",
+ "kanal": "NasilOluyorBu",
+ "video": null,
+ "girdi": "Otomatik tur: haftalık yenileme",
+ "cikti": "kanal/yayin_plani.json",
+ "durum": "bitti",
+ "baslangic": "2026-12-13T06:04:57",
+ "bitis": "2026-12-13T06:06:13",
+ "sonuc": "Önümüzdeki 4 haftanın yayın planını hazırladım ve `Kanallar/NasilOluyorBu/kanal/yayin_plani.json` dosyasına yazdım. Dosya geçerli JSON olarak okunuyor. Önceki planın yerine geçti.\n\n**Durum:** Henüz yayınlanmış video yok, ölçüm ve analiz raporu da yok. Bu yüzden plan sağduyuya ve `ogrenilenler.md`'deki iki varsayıma dayanıyor: soru kancasının daha az kaydırılması ve serideki ikinci videonun daha çok izlenmesi.\n\n**Plan (Pzt/Çar/Cum 19:00):**\n\n| Tarih | Video | Kanca |\n|---|---|---|\n| 14 Aralık | Buzdolabı | iddia |\n| 16 Aralık | Klima | soru |\n| 18 Aralık | Mikrodalga | iddia |\n| 21 Aralık | Telefon ekranı | soru |\n| 23 Aralık | Temassız kart | iddia |\n| 25 Aralık | Su ısıtıcısı | – |\n| 28 Aralık | Asansör | soru |\n| 30 Aralık | Otis | – |\n| 1 Ocak | boş (tampon) | – |\n| 4 Ocak | Tuvalet rezervuarı | – |\n| 6 Ocak | Navigasyon | – |\n| 8 Ocak | **Uzun video:** buzdolabı ve klima aynı makine (ısı pompası) | – |\n\n**Taktikler:**\n- Soru ve iddia kancaları sırayla deneniyor. Her türden en az 3 video çıkıp verisi gelmeden hüküm verilmeyecek.\n- Serinin devamı hep hemen sonraki gün çıkıyor. Bir videonun devamı hazır değilse o video da erteleniyor.\n- Otis kanalın ilk hikâye tipi Short'u, bu da ayrı bir test.\n- Uzun videonun konusu 4 Ocak'ta Shorts rakamlarına göre kesinleşecek. Asansör ve Otis daha iyi tutarsa konu onlar olur.\n\nDeğiştirmek için veri olmadığından yayın günleri ve saati aynı kaldı.\n\n**Senin karar vermen gerekenler:**\n1. **Buzdolabının kancası:** Panelde soru kancası seçili (\"Buzdolabın\" yazım hatası var, gerekçe olarak \"aa\" yazılmış). Hazır video ise iddia kancasıyla açılıyor. Plan iddia kancasıyla gideceğini varsaydı. Soruyu seçersen video yeniden hazırlanmalı.\n2. **Klima:** Klasörü bile yok ve 16 Aralık'a 3 gün var. Yetişmezse 18'ine kayar, ama araya başka video girmemeli.\n3. **Otis:** Bazı olgular hâlâ doğrulanmadı (ip baltayla mı bıçakla mı kesildi, Barnum'un rolü, satışlar). 30 Aralık'a hazır olmazsa asansör de ertelenmeli.\n4. **Haftalık kapasite:** Haftada 3 Short'a ayda bir uzun video eklemek gerçekçi mi? Değilse önce bağımsız videolar düşer, seriler bölünmez.\n\n**Varsayımlar:** Haftalık üretim kapasiten bilinmiyor; haftada 3 Short çıkarabileceğin varsayıldı. Uzun video konusu havuzda ayrı bir satır olarak yok, buzdolabı ve klimadan türettim. Su ısıtıcısı ve navigasyonun \"aha\" açısı havuzda boş; araştırmada bulunamazsa o günlere başka fikir konmalı. Tüm varsayımlar dosyadaki `not` alanında.\n\nBu planla mı gidelim, yoksa değiştirelim mi?",
+ "maliyet_usd": 0.5017016,
+ "kaynak": "otomatik"
+}

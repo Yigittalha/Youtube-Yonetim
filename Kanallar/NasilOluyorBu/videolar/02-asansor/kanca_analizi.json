@@ -1,0 +1,33 @@
+{
+  "olusturma": "2026-12-13T06:20",
+  "kaynak": "Claude · son video (02-asansor.mp4) + ses kaydı + hookscore.py --tr",
+  "adaylar": [
+    {"metin": "Asansörün ipi kopsa bile düşmezsin. Neden?", "puan": 58, "formul": "Doğrudan Soru (iddia + soru)", "not": "MEVCUT — kayıtta bu var. En zayıf boyut: somutluk (40)."},
+    {"metin": "10. kattayken asansörün ipi kopsa bile düşmezsin. Neden?", "puan": 61, "formul": "Doğrudan Soru (iddia + soru)", "not": "Somutluk 40→62, ama +2 kelime (~0,6 sn) ve hitap puanı düşüyor; fark gürültü payı içinde, yeniden kayıt gerektirir."},
+    {"metin": "Asansörün ipi kopsa düşer misin?", "puan": 53, "formul": "Doğrudan Soru", "not": "Daha kısa ama cevabı tahmin edilebilir; merak 42."},
+    {"metin": "Asansörün ipi koptu. Neden düşmedin?", "puan": 46, "formul": "Doğrudan Soru", "not": "Hitap zayıf (26)."},
+    {"metin": "İpi kesilen asansör neden düşmez?", "puan": 42, "formul": "Doğrudan Soru", "not": "Bedel/tehlike zayıf, izleyiciye seslenmiyor."},
+    {"metin": "Seni asansörde tutan şey ip değil.", "puan": 41, "formul": "Yanlış Bilinen (saf iddia)", "not": "Puanı düşük ama kanalın 'soru mu iddia mı' testi için tek saf iddia adayı."}
+  ],
+  "onerilen": 0,
+  "analiz": {
+    "ozet": "Kanca metni ve zamanlaması iyi; görsel tarafta 3 kolay düzeltme var. Metni değiştirmeye değmez (61 ile 58 arası fark sezgisel puanın gürültü payında ve yeniden kayıt ister).",
+    "olcumler": [
+      {"ad": "Kanca sözü bitişi", "deger": "2,18 sn (\"Neden?\" 2,58–2,91 sn)", "hedef": "ilk ~2 sn"},
+      {"ad": "Kelime sayısı", "deger": "5 + \"Neden?\"", "hedef": "5–8"},
+      {"ad": "İlk görsel olay", "deger": "1,77 sn (ip kesilir, kırmızı flaş)", "hedef": "ilk 2 sn"},
+      {"ad": "Referansların ilk kesmesi", "deger": "3,23 sn ve 11,73 sn", "hedef": "yapı karşılaştırması"},
+      {"ad": "Videodaki algılanan kesme", "deger": "1 (dakikada 1,6)", "hedef": "referanslar dakikada 11–17"}
+    ],
+    "bulgular": [
+      {"tur": "iyi", "metin": "Ekrandaki kanca yazısı sözle aynı: \"İPİ KOPSA BİLE / DÜŞMEZSİN\" baştan, \"NEDEN?\" 2,53 sn'de (söz 2,58)."},
+      {"tur": "iyi", "metin": "İlk 2 saniyede somut bir olay var: makas ipi kesiyor, ekran kırmızı yanıp sarsılıyor, yolcunun yüzü şoka dönüyor."},
+      {"tur": "sorun", "metin": "İlk kare: kanca yazısı soluk (~0,3 sn'de beliriyor). Akışta görünen ilk kare bu; yazı 0. karede tam görünmeli."},
+      {"tur": "sorun", "metin": "İp kesildikten sonra kabin hiç kıpırdamıyor. \"Düşmezsin\" vaadi görsel olarak gösterilmiyor; kısa bir sarsılıp/çok az kayıp yerinde durması kancayı güçlendirir."},
+      {"tur": "sorun", "metin": "Kanca boyunca ekranın alt %40'ı boş koyu alan (altyazı 2. cümlede başlıyor, kabin küçük). Kamera yakınlaştırılabilir."},
+      {"tur": "risk", "metin": "Kesme algılayıcı tüm videoda sadece 1 kesme buldu: sahne geçişleri aynı koyu zeminde açı değişimi olduğu için düşük kontrastlı. Bu kancadan çok genel tempo için risk."},
+      {"tur": "risk", "metin": "ogrenilenler.md 'ilk 4 Short'ta soru ve iddia kancasını dene' diyor; buzdolabı da bu video da iddia+soru. Test için sıradaki videolardan biri (Otis veya klima) saf iddia kancasıyla açılmalı."}
+    ],
+    "oneri": "Metni koru. İlk kare yazısını tam görünür yap, ip kesilince kabine küçük bir sarsılma ekle, kancada kamerayı yakınlaştır. Soru/iddia testini sıradaki videoda yap."
+  }
+}

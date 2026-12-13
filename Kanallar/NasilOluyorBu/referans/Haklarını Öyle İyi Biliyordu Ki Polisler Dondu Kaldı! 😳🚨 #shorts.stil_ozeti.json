@@ -1,0 +1,18 @@
+{
+ "dosya": "Haklarını Öyle İyi Biliyordu Ki Polisler Dondu Kaldı! 😳🚨 #shorts.mp4",
+ "olusturma": "2026-12-13T05:36:06",
+ "sure_sn": 60.99,
+ "cozunurluk": "720x1280",
+ "dikey": true,
+ "ses_var": true,
+ "kesme_sayisi": 17,
+ "ortalama_plan_suresi_sn": 3.39,
+ "dakikada_kesme": 16.7,
+ "ilk_3sn": {
+  "kesme_sayisi": 0,
+  "ilk_kesme_sn": 3.23,
+  "kenar_yogunlugu": 6.28
+ },
+ "yazi_yogunlugu_tahmini": 5.93,
+ "not": "Kesme: ffmpeg sahne skoru > 0.30. Yazı yoğunluğu OCR değil, kenar yoğunluğuna dayalı yaklaşık değerdir (yüksek = daha çok yazı/çizgi/grafik). Videodan içerik saklanmadı."
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanal Paneli</title>
+<script>
+  // Tema sayfa çizilmeden uygulanır (beyaz parlama olmasın)
+  document.documentElement.dataset.tema = localStorage.getItem('tema') ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik');
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside>
+  <div class="logo"><i>▶</i> Kanal Paneli</div>
+  <select id="kanalSec" title="Kanal"></select>
+  <nav>
+    <div class="grup">Genel</div>
+    <a href="#/ana" data-s="ana"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Durum</a>
+    <a href="#/ajanlar" data-s="ajanlar"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>Claude ajanları</a>
+    <div class="grup">Üretim</div>
+    <a href="#/yeni" data-s="yeni"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Yeni video</a>
+    <a href="#/videolar" data-s="videolar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Videolar</a>
+    <a href="#/kanca" data-s="kanca"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Kanca testi</a>
+    <a href="#/referans" data-s="referans"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Referanslar</a>
+    <div class="grup">Yayın</div>
+    <a href="#/takvim" data-s="takvim"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Takvim</a>
+    <a href="#/performans" data-s="performans"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg>Performans</a>
+  </nav>
+  <a class="ajan-durum gizli" id="ajanDurum" href="#/ajanlar"></a>
+  <div class="tema" id="tema"><button data-tema="acik">☀ Açık</button><button data-tema="koyu">☾ Koyu</button></div>
+  <div class="alt">Sadece bu bilgisayarda</div>
+</aside>
+<main id="main"><p class="muted">Yükleniyor…</p></main>
+<div id="toast"></div>
+<div id="modal" class="gizli"><div class="kutu" id="modalKutu"></div></div>
+<script src="/app.js"></script>
+</body>
+</html>

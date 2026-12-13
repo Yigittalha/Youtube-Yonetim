@@ -1,0 +1,302 @@
+{
+  "olusturma": "2026-12-13T17:05",
+  "durum_ozeti": "Veri yok. Yayınlanmış tek video 02-asansor (13 Aralık) ve 48 saati dolmadı: ölçüm, kendi puanı ve analiz raporu yok. 01-buzdolabi kullanıcı kararıyla iptal edildi. Senaryosu olan tek video 03-titanik, ses bekleniyor. Plan bizim kanalın verisine değil, niş raporundaki hipotezlere dayanıyor (Jared Owen: Titanik 16,8×, Big Ben 29,3×; asansör 0,42×, Otis 0,95×).",
+  "seri_durumu": [
+    {
+      "seri": "Şehrin Makineleri ve Dev Yapılar",
+      "yayinlanan": 1,
+      "medyan_goruntulenme": null,
+      "bu_hafta_gun": 2,
+      "neden": "Veri yok, eşit pay (en az 3 video + 48 saat şartı dolmadı). Otis asansörün köprüsü olduğu için 14 Aralık'a zorunlu. Marmaray adı bilinen yapı testi için haftanın son gününe kondu."
+    },
+    {
+      "seri": "Araçlar Nasıl Çalışır?",
+      "yayinlanan": 0,
+      "medyan_goruntulenme": null,
+      "bu_hafta_gun": 2,
+      "neden": "Veri yok, eşit pay. Titanik ve köprü verdiği filika videosu art arda gelmek zorunda, bu yüzden bu hafta 2 gün aldı. Havuzda bu seriden başka fikir yok."
+    },
+    {
+      "seri": "Cebimizdeki Teknoloji",
+      "yayinlanan": 0,
+      "medyan_goruntulenme": null,
+      "bu_hafta_gun": 2,
+      "neden": "Veri yok, eşit pay. Telefon ekranı ve temassız kart köprülü bir çift, art arda planlandı."
+    },
+    {
+      "seri": "Evdeki Aletler Nasıl Çalışır?",
+      "yayinlanan": 0,
+      "medyan_goruntulenme": null,
+      "bu_hafta_gun": 1,
+      "neden": "Veri yok. Buzdolabı iptal olunca bu haftaki iki slotundan biri düştü. Köprü çiftleri diğer serilere 2'şer gün verdiği için bu hafta 1 gün (klima) aldı. 2. haftada 3 günle telafi ediliyor."
+    },
+    {
+      "seri": "Askeri Teknoloji (test, onaya bağlı)",
+      "yayinlanan": 0,
+      "medyan_goruntulenme": null,
+      "bu_hafta_gun": 0,
+      "neden": "Kullanıcı onayı yok, planlanmadı."
+    }
+  ],
+  "oneriler": [
+    {
+      "video": "02-asansor",
+      "fikir": null,
+      "seri": "Şehrin Makineleri ve Dev Yapılar",
+      "format": "short",
+      "tarih": null,
+      "saat": null,
+      "hazirlik": "hazır",
+      "neden": "13 Aralık'ta yayınlandı, tarih verilmedi. Kanca: soru + tehlike. Son cümlesi Otis hikâyesini 'bir sonraki videoda' diye vaat ediyor. /nob-analiz 15 Aralık akşamından sonra."
+    },
+    {
+      "video": null,
+      "fikir": "11 · 1854'te bir adam asansörün ipini kendi kesti (Elisha Otis)",
+      "seri": "Şehrin Makineleri ve Dev Yapılar",
+      "format": "short",
+      "tarih": "2026-12-14",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "Asansörün köprüsü, kullanıcı kararıyla 14 Aralık. Hazır olmamasına rağmen köprü kuralı (en geç 3 gün) yüzünden öne kondu. Kaynakların bir kısmı 02-asansor/kaynaklar.md'de. Açık olgular (balta/bıçak, Barnum, satışlar) doğrulanamazsa cümleden çıkar. Yetişmezse en geç 16 Aralık'a kayabilir (bkz. not). Niş verisinde Otis 0,95×, beklenti düşük."
+    },
+    {
+      "video": "03-titanik",
+      "fikir": null,
+      "seri": "Araçlar Nasıl Çalışır?",
+      "format": "short",
+      "tarih": "2026-12-15",
+      "saat": "19:00",
+      "hazirlik": "senaryo var",
+      "neden": "Senaryo ve kaynaklar hazır, ses bekleniyor; en erken 15 Aralık. Adı bilinen konu testinin ilk temiz örneği (niş: Titanik 16,8×). Kanca: iddia ('…sanıyorsun. Değil.'), asansörün soru kancasıyla kıyas. Sonu filikayı vaat ediyor."
+    },
+    {
+      "video": null,
+      "fikir": "16 · Titanik'te neden herkese filika yoktu? (kurallardan fazla filika vardı ama kurallar eskiydi)",
+      "seri": "Araçlar Nasıl Çalışır?",
+      "format": "short",
+      "tarih": "2026-12-16",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "Titanik'in köprüsü, hemen ardından gelir (en geç 18 Aralık). Açıdaki rakamlar (20 filika, ~1.178 kişi) senaryodan önce kaynakla doğrulanmalı. Köprülü ikinci video hipotezinin ilk temiz testi (asansör→Otis ile birlikte)."
+    },
+    {
+      "video": null,
+      "fikir": "02 · Klima nasıl soğutur?",
+      "seri": "Evdeki Aletler Nasıl Çalışır?",
+      "format": "short",
+      "tarih": "2026-12-17",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "Buzdolabı iptal olduğu için köprü zorunluluğu kalktı. 'Aha' açısı ('buzdolabıyla aynı döngü') artık buzdolabı videosu olmadan anlatılmalı; açı yenilenebilir. Haftanın tek genel ev aleti. Kanca: soru."
+    },
+    {
+      "video": null,
+      "fikir": "04 · Telefon ekranı parmağını nasıl anlıyor? (eldivenle neden çalışmaz)",
+      "seri": "Cebimizdeki Teknoloji",
+      "format": "short",
+      "tarih": "2026-12-18",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "Genel konu. Sonu temassız karta köprü verecek. Kanca: soru."
+    },
+    {
+      "video": null,
+      "fikir": "07 · Temassız kart okutunca ne oluyor? (kartta pil yok)",
+      "seri": "Cebimizdeki Teknoloji",
+      "format": "short",
+      "tarih": "2026-12-19",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "Telefon ekranının köprüsü, hemen ardından. Köprü hipotezinin üçüncü çifti. Kanca: iddia ('Kartında pil yok.')."
+    },
+    {
+      "video": null,
+      "fikir": "12 · Marmaray denizin altından nasıl geçiyor? (batırma tüp yöntemi, doğrulanacak)",
+      "seri": "Şehrin Makineleri ve Dev Yapılar",
+      "format": "short",
+      "tarih": "2026-12-20",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "Adı bilinen yerli yapı. Araştırması ağır olduğu için haftanın en geç gününe kondu. Titanik ve filikayla birlikte ilk haftada 3 adı bilinen konu olur, karşılaştırmaya yeter."
+    },
+    {
+      "video": null,
+      "fikir": "03 · Mikrodalga yemeği içeriden mi ısıtır?",
+      "seri": "Evdeki Aletler Nasıl Çalışır?",
+      "format": "short",
+      "tarih": "2026-12-21",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK (2. hafta). Güçlü 'aha' açısı. Sağlık iddiası içerebilir, kaynak şart. Kanca: soru."
+    },
+    {
+      "video": null,
+      "fikir": "15 · Ayasofya'nın kubbesi neden çökmüyor?",
+      "seri": "Şehrin Makineleri ve Dev Yapılar",
+      "format": "short",
+      "tarih": "2026-12-22",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Adı bilinen yapı. Olgular senaryodan önce doğrulanmalı."
+    },
+    {
+      "video": null,
+      "fikir": "08 · Navigasyon trafiği nasıl biliyor?",
+      "seri": "Cebimizdeki Teknoloji",
+      "format": "short",
+      "tarih": "2026-12-23",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Serinin 3. videosu; 25 Aralık'ta seri 3 video + 48 saat şartını doldurur. 'Aha' açısı havuzda boş."
+    },
+    {
+      "video": null,
+      "fikir": "06 · Su ısıtıcısı kaynayınca nasıl kapanıyor?",
+      "seri": "Evdeki Aletler Nasıl Çalışır?",
+      "format": "short",
+      "tarih": "2026-12-24",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Evdeki Aletler'in 2. hafta telafisi. Açı boş; bulunamazsa 09 (tuvalet rezervuarı) ile yer değiştirir."
+    },
+    {
+      "video": null,
+      "fikir": "13 · 1915 Çanakkale Köprüsü kuleleri neden bu kadar yüksek?",
+      "seri": "Şehrin Makineleri ve Dev Yapılar",
+      "format": "short",
+      "tarih": "2026-12-25",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Adı bilinen yapı. Şehir serisinin bu haftaki 2. videosu."
+    },
+    {
+      "video": null,
+      "fikir": null,
+      "seri": "Araçlar Nasıl Çalışır?",
+      "format": "short",
+      "tarih": "2026-12-26",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Havuzda bu seriden fikir kalmadı; 20 Aralık'ta /nob-fikir ile eklenmeli (Titanik verisi iyi giderse adı bilinen bir araç). Yoksa slot Ev serisine geçer."
+    },
+    {
+      "video": null,
+      "fikir": "09 · Tuvalet rezervuarı nasıl tam zamanında kapanıyor?",
+      "seri": "Evdeki Aletler Nasıl Çalışır?",
+      "format": "short",
+      "tarih": "2026-12-27",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Evdeki Aletler'in haftadaki 3. (son izin verilen) videosu."
+    },
+    {
+      "video": null,
+      "fikir": null,
+      "seri": "Cebimizdeki Teknoloji",
+      "format": "short",
+      "tarih": "2026-12-28",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK (3. hafta). Fikir havuzda yok, /nob-fikir ile eklenecek. Seri 27 Aralık ağırlıklandırmasında kötü çıkarsa en iyi seriye verilir."
+    },
+    {
+      "video": null,
+      "fikir": "10 · Avrasya Tüneli deprem derzleri",
+      "seri": "Şehrin Makineleri ve Dev Yapılar",
+      "format": "short",
+      "tarih": "2026-12-29",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Adı bilinen yapı; resmi kaynak araştırması gerektiği için geç güne kondu. Marmaray'la bağlantılı (↔12) ama vaat verilmediği için art arda gelmesi gerekmiyor."
+    },
+    {
+      "video": null,
+      "fikir": null,
+      "seri": "Evdeki Aletler Nasıl Çalışır?",
+      "format": "short",
+      "tarih": "2026-12-30",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Havuzda fikir yok. Uzun video üretimi sıkışırsa düşürülecek ikinci slot."
+    },
+    {
+      "video": null,
+      "fikir": null,
+      "seri": "Araçlar Nasıl Çalışır?",
+      "format": "short",
+      "tarih": "2026-12-31",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Yılbaşı gecesi, izlenme düşük olabilir; gecikmede ilk düşürülecek slot."
+    },
+    {
+      "video": null,
+      "fikir": null,
+      "seri": "Şehrin Makineleri ve Dev Yapılar",
+      "format": "short",
+      "tarih": "2027-01-01",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Adı bilinen konu slotu; seri 27 Aralık verisine göre kesinleşir. Uzun videonun fragman Short'u olarak da kullanılabilir."
+    },
+    {
+      "video": null,
+      "fikir": "Ayın uzun videosu: en iyi giden serinin en iyi Short konusunun derinleştirilmiş hali (konu 27 Aralık'ta seçilecek)",
+      "seri": "Şehrin Makineleri ve Dev Yapılar",
+      "format": "uzun",
+      "tarih": "2027-01-02",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Seri geçici: 27 Aralık'ta 3 video + 48 saat şartını dolduracak seriler Şehir, Ev ve Cep; Araçlar'ın o tarihte yalnızca 2 ölçülmüş videosu olacak. Titanik çok iyi giderse kullanıcı konsept kuralını esnetip Titanik uzun videosu seçebilir (karar kullanıcıda). Niş verisine göre Otis uzun videoya çevrilmemeli (0,95×)."
+    },
+    {
+      "video": null,
+      "fikir": null,
+      "seri": "Cebimizdeki Teknoloji",
+      "format": "short",
+      "tarih": "2027-01-03",
+      "saat": "19:00",
+      "hazirlik": "sadece fikir",
+      "neden": "TASLAK. Günde 1 Short testinin son günü. Genel konu ya da uzun videodan kesilmiş fragman."
+    }
+  ],
+  "taktik": [
+    {
+      "degisiklik": "Buzdolabı iptali sonrası 1. hafta yeniden dizildi: Otis 14, Titanik 15, filika 16, klima 17, telefon 18, kart 19, Marmaray 20. Klima köprü yükünden kurtulduğu için 16'dan 17'ye kaydı; filika Titanik'in hemen ardına geldi.",
+        "neden": "Kullanıcı kararı (01 iptal, Titanik en erken 15) ve konsept kuralı: köprü verilen video en geç 3 gün içinde, tercihen hemen ardından.",
+      "veri": "Hazır video: 0. Senaryosu olan: 1 (03-titanik). Bizim kanaldan performans verisi yok."
+    },
+    {
+      "degisiklik": "Sıklık: 13–20 Aralık her gün 1 Short (kesin), 21 Aralık–3 Ocak taslak olarak her gün devam.",
+      "neden": "Kullanıcı kararı. Niş hipotezi: ilk haftalarda günde ~1 yükleme veri toplamayı hızlandırır. 3 Ocak'ta değerlendirilir; kapasite yetmezse haftada 3'e dönülür.",
+      "veri": "Kısaca Bilim: 23 günde 48 Short (farklı niş). Bizim kanaldan veri yok. Hazırlık durumu: 7 günlük ilk haftanın 6 videosu henüz sadece fikir."
+    },
+    {
+      "degisiklik": "Konu tipi: ilk haftada 4 adı bilinen konu (Otis, Titanik, filika, Marmaray), 3 genel mekanizma (klima, telefon, kart). 2. ve 3. haftada her 3'ten 1 adı bilinen.",
+      "neden": "Niş raporu hipotezi. Titanik + filika bu testin en güçlü örneği. Adı bilinen ve genel konuların medyanı 27 Aralık'ta kıyaslanır; 3'er videodan az örnekle hüküm yok.",
+      "veri": "Jared Owen: Titanik 16,8×, Big Ben 29,3×; asansör 0,42×, Otis 0,95×. Bizim kanaldan veri yok."
+    },
+    {
+      "degisiklik": "Köprü çiftleri: asansör→Otis (13→14), Titanik→filika (15→16), telefon→kart (18→19). Buzdolabı→klima çifti kalktı.",
+      "neden": "Hipotez: köprülü ikinci video daha çok izlenir. Üç çiftle test edilir; her çiftte ikinci videonun görüntülenmesi birinciyle 48. saatte kıyaslanır.",
+      "veri": "veri yok"
+    },
+    {
+      "degisiklik": "Kanca türü: asansör soru+tehlike, Titanik iddia ('sanıyorsun. Değil.'). Sonrası dönüşümlü: Otis/klima/telefon/mikrodalga soru, filika/kart iddia. Başlıkta 'eylem → beklenmedik sonuç⁉' kalıbı adı bilinen konularda. Hedef süre 25–35 sn.",
+      "neden": "ogrenilenler.md hipotezi (soru kancası daha az kaydırılır). Buzdolabı iptal olunca ilk iddia örneği Titanik oldu. Her türde en az 3 video ve 48 saat ölçülmeden hüküm yok.",
+      "veri": "Titanik senaryosu 61 kelime, kanca puanı 42 (hookscore.py). Kısaca Bilim Short süre medyanı 19 sn. Kaydırma oranı verisi yok."
+    },
+    {
+      "degisiklik": "Format: ayın uzun videosu 2 Ocak'ta (3. hafta). Seri ve konu 27 Aralık'ta seri medyanlarına göre seçilir.",
+      "neden": "Konsept kuralı: en iyi giden serinin en iyi Short'u. Şart (3 video + 48 saat) 27 Aralık civarında dolar.",
+      "veri": "Jared Owen uzun video medyanı Short medyanının ~32 katı. Bizim kanaldan veri yok."
+    },
+    {
+      "degisiklik": "Ölçüm: asansör için /nob-analiz 15 Aralık akşamı, Otis 16, Titanik 17, sonra her video 48. saatte. Plan 20 ve 27 Aralık'ta yenilenir.",
+      "neden": "Seri ağırlıklandırması, kanca, saat ve sıklık kararları ancak ölçümle değişebilir.",
+      "veri": "veri yok"
+    }
+  ],
+  "ayar_onerisi": null,
+  "not": "Varsayımlar: (1) Yayın düzeni panelde zaten her gün 19:00; değiştirecek veri yok, ayar_onerisi null. (2) Otis 'sadece fikir' durumunda ama kullanıcı 14 Aralık dedi; bugün/yarın üretileceği varsayıldı. Yetişmezse sıralama: 15 Titanik, 16 Otis (asansörden 3 gün, kural sınırında), 17 filika (Titanik'ten 2 gün), 18 klima; telefon/kart/Marmaray aynı kalır. (3) Filika videosu için senaryo yok; Titanik'in kaynaklarından yararlanılacağı ve 15–16 arası üretileceği varsayıldı. 16'ya yetişmezse en geç 18 Aralık, klima ile yer değiştirir. (4) Klimanın açısı buzdolabı videosuna dayanıyordu; buzdolabı yayınlanmayacağı için açı yalnız başına anlaşılır olmalı, senaryo yazılırken yenilenmeli. (5) Asansörün yayın saati bilinmiyor (sadece tarih var), 48 saat 15 Aralık akşamı kabul edildi. (6) Uzun video Short slotunun yerini alıyor; üretim sıkışırsa önce 31, sonra 30 Aralık Short'u düşürülür, köprü çiftleri bölünmez. (7) 26, 28, 30, 31 Aralık ve 1, 3 Ocak slotları için havuzda fikir yok; 20 Aralık'ta /nob-fikir çalışmalı. (8) Askeri Teknoloji kullanıcı onayı olmadan planlanmadı. (9) Havuzda 14 Titanik 'kayıtta', panelde 'senaryo' görünüyor; durum ses kaydı bekliyor olarak yorumlandı. (10) Hiçbir şey otomatik yüklenmez veya yayınlanmaz."
+}

@@ -1,0 +1,15 @@
+{
+ "id": "20261213-060413-durum-20ef",
+ "ajan": "durum",
+ "ad": "Durumu güncelle (Claude notları)",
+ "kanal": "NasilOluyorBu",
+ "video": null,
+ "girdi": "",
+ "cikti": "kanal/durum.md",
+ "durum": "bitti",
+ "baslangic": "2026-12-13T06:04:13",
+ "bitis": "2026-12-13T06:04:57",
+ "sonuc": "`Kanallar/NasilOluyorBu/kanal/durum.md` dosyasını sıfırdan yazdım (24 satır, Markdown). Hiçbir şey yüklenmedi, hiçbir dosya silinmedi.\n\n- **Şu an:** Buzdolabı videosu yüklemeye hazır ve yarın, 14 Aralık 19:00'da çıkacak. Ama henüz yüklenmedi ve `paket.md` kontrol listesindeki hiçbir kutu işaretli değil. Asansörün senaryosu onaylandı; ses kaydı ve animasyonu yok. Yayın tarihi 28 Aralık. Henüz hiç analiz verisi yok.\n- **Sıradaki 3 adım:**\n  1. **Sen, bugün:** Buzdolabının kancasına ve başlığına karar ver, videoyu Studio'ya Özel olarak yükleyip 14 Aralık 19:00'a zamanla.\n  2. **Claude, sonra sen:** Klima senaryosunu yazıp `videolar/03-klima/` klasörüne koy. Buzdolabı videosu \"sıradaki videoda klima\" dediği için klima en geç 18 Aralık'ta çıkmalı.\n  3. **Claude, 15–16 Aralık:** Buzdolabının ilk 24–48 saatlik verisini analiz et (`/nob-analiz`).\n- **Karar vermen gerekenler:**\n  - **Kanca:** Panelde seçilen kanca bir soru (\"Buzdolabın soğuk üretmiyor…\") ve içinde yazım hatası var. Hazır videodaki kanca ise bir iddia: \"Buzdolabı aslında soğuk üretmiyor.\" Soruya geçersen video yeniden hazırlanmalı. Ayrıca soru ve iddia kancalarını karşılaştırma planı bozulur, çünkü asansör videosu zaten soruyla açılıyor. Panelde bu seçimin nedeni olarak yalnızca \"aa\" yazıyor.\n  - **Başlık:** Panelde \"Buzdolabı nasıl soğutur?\", `paket.md`'de \"Buzdolabı Nasıl Çalışır? 4 Adımda Soğutma Döngüsü\" yazıyor. Hangisini yükleyeceğini seçmelisin.\n- **Riskler:**\n  - Klima ve Otis videolarının ne klasörü ne senaryosu var. Asansör videosu Otis'e bağlanıyor. Otis 30 Aralık'a yetişmezse asansörü de ertelemek gerekecek.\n  - 21–25 Aralık'a henüz video atanmadı.\n  - Bazı kayıtlar tutarsız. Asansör panelde \"senaryo\", fikir havuzunda \"kayıtta\" görünüyor. Kanca ajanı bitmiş ama hâlâ \"çalışıyor\" görünüyor. `voice.md` ve hedef kitle bölümü hâlâ boş.\n\nVarsayımlar\n- Hazır videodaki kancanın değiştirilmediğini varsaydım, çünkü video kanca seçiminden önce hazırlanmış (05:20 ile 05:54).\n- Kanca ajanının işini bitirdiğini varsaydım, çünkü `kancalar.json` yazılmış ama iş kaydında durum hâlâ \"çalışıyor\" görünüyor.\n\nBuzdolabı videosu iddia kancası ve `paket.md`'deki başlıkla mı çıksın, yoksa kanca ve başlık değişsin mi?",
+ "maliyet_usd": 0.42579480000000003,
+ "kaynak": "kullanici"
+}

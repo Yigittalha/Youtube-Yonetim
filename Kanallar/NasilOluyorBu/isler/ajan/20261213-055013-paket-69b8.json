@@ -1,0 +1,14 @@
+{
+ "id": "20261213-055013-paket-69b8",
+ "ajan": "paket",
+ "ad": "Başlık, açıklama ve etiketler",
+ "kanal": "NasilOluyorBu",
+ "video": "01-buzdolabi",
+ "girdi": "",
+ "cikti": "videolar/01-buzdolabi/paket.json",
+ "durum": "bitti",
+ "baslangic": "2026-12-13T05:50:13",
+ "bitis": "2026-12-13T05:51:46",
+ "sonuc": "## Özet\n\nBaşlık, açıklama ve etiketler `Kanallar/NasilOluyorBu/videolar/01-buzdolabi/paket.json` dosyasına yazıldı; aynı içerik `paket.md`'ye de işlendi. 10 başlık adayı `basliklar.txt` dosyasında. Hiçbir şey yüklenmedi.\n\n- **Önemli:** `title.py` çalışmadı. `python` komutu Windows Store kısayoluna gidiyor, `py` ise onay istiyor. Bu yüzden aracın kodundaki kuralları okuyup 10 başlığı elle puanladım. Puanlar araçtan gelmedi.\n- **Seçilen başlık:** \"Buzdolabı Nasıl Çalışır? 4 Adımda Soğutma Döngüsü\" (49 karakter, 94/100). Tek sorunu mobilde \"…4 Adımda...\" diye kesilmesi, ama konu görünür kalıyor.\n- **Kapak yazısı:** \"SOĞUK ÜRETMEZ\". Başlıkla ortak kelimesi yok ve animasyonun açılış kartıyla aynı.\n- **Açıklama:** İlk 2 satırda \"nasıl çalışır / nasıl soğutur / soğutma döngüsü\" geçiyor. Kaynaklar yalnızca `kaynaklar.md`'den alındı (Penn State sayfası ve 3 USPTO patenti). Klimayla ilgili bilgi henüz kaynaklanmadığı için açıklamaya koymadım.\n- **Etiketler ve sorgular:** 14 etiket ve 3 hedef sorgu yazdım. \"Buzdolabı nasıl soğutur\" sorgusu başlıkta tam olarak geçmiyor, sadece kısmen karşılanıyor.\n- **Karar vermen gerekenler:**\n  1. Başlık \"nasıl çalışır\" diye soru soruyor, videonun kancası ise bir iddia. Bunu iddia kancası testini bozmamak için böyle bıraktım. Uygun mu?\n  2. Kaynaklara patentler de girsin mi, yoksa yalnızca Penn State sayfası mı kalsın?\n  3. Oynatma listesi adı uygun mu?\n\n### Varsayımlar\n- Hiç arama hacmi verim yok. Hangi sorguların ve etiket yazımlarının gerçekten arandığını tahmin ettim.\n- Oynatma listesi adını (\"Evdeki Aletler Nasıl Çalışır?\") ben önerdim, kanalda henüz böyle bir liste yok.\n- `voice.md` dosyası boş bir şablon, o yüzden yazım tonunu `konsept.md`'ye göre ayarladım.\n\nYayına hazır mı, yoksa değiştirelim mi?",
+ "maliyet_usd": 0.6087753999999999
+}

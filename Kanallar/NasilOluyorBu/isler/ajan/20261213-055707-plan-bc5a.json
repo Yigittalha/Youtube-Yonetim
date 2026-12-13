@@ -1,0 +1,14 @@
+{
+ "id": "20261213-055707-plan-bc5a",
+ "ajan": "plan",
+ "ad": "Yayın planı",
+ "kanal": "NasilOluyorBu",
+ "video": null,
+ "girdi": "",
+ "cikti": "kanal/yayin_plani.json",
+ "durum": "bitti",
+ "baslangic": "2026-12-13T05:57:07",
+ "bitis": "2026-12-13T05:57:49",
+ "sonuc": "Yayın planını yazdım ve `Kanallar/NasilOluyorBu/kanal/yayin_plani.json` dosyasına kaydettim. Dosyanın geçerli bir JSON olduğunu kontrol ettim. Bu dosyada bu sabahki (05:55) eski plan vardı. Üzerine yazdım ama tarihler aynı kaldı, yalnızca gerekçeleri netleştirdim.\n\n**Plan:**\n\n| Video | Tarih | Saat | Neden |\n|---|---|---|---|\n| 01-buzdolabi | Pzt 14 Aralık 2026 | 19:00 | Havuzda 1. sırada ve yüklemeye hazır tek video |\n| 02-asansor | Pzt 28 Aralık 2026 | 19:00 | Klima serisinden sonra geliyor. Hâlâ senaryo aşamasında olduğu için hazırlığa 2 hafta pay bıraktım |\n\n**Karar vermen gerekenler:**\n- **Klima (havuz #02):** Buzdolabının son cümlesi \"Sıradaki videoda klimayı anlatacağım\" diyor. Bu yüzden klimanın Çar 16 ya da en geç Cum 18 Aralık'ta yayına girmesi gerekiyor. Henüz klasörü bile yok, araştırmaya hemen başlanmalı.\n- **Otis (havuz #11):** Asansör videosu \"bir sonraki videoda\" Otis'e bağlanıyor, o yüzden Otis'in Çar 30 Aralık'a hazır olması lazım. Hazır olmayacaksa asansörü de ertelemen gerekir.\n- **Boş günler:** 21–25 Aralık arası boş. Buraya bağımsız bir konu koymak istersen mikrodalga (#03) uygun olur.\n\n**Varsayımlar**\n- Kanalda henüz analiz verisi yok. Yayın günleri ve saati Studio verisinden değil, panel ayarından (Pzt/Çar/Cum 19:00) alındı. İlk analizlerden sonra yeniden bakılmalı.\n- Asansörün ne kadar sürede hazırlanacağı bilinmiyor, 2 hafta tahmin ettim.\n- Klima ve Otis görevdeki listede yer almadığı için onlara tarih vermedim, sadece hangi günlere yetişmeleri gerektiğini not ettim.\n- CLAUDE.md'deki \"ilk hafta 3–4 Short\" hedefi şu an tek hazır videoyla tutturulamıyor.\n\nHiçbir şey yüklenmedi ya da yayınlanmadı.\n\nBu planla mı yayınlayalım, yoksa değiştirelim mi?",
+ "maliyet_usd": 0.3465966
+}

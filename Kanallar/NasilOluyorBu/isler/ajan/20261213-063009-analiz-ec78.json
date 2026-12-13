@@ -1,0 +1,15 @@
+{
+ "id": "20261213-063009-analiz-ec78",
+ "ajan": "analiz",
+ "ad": "Performans analizi",
+ "kanal": "NasilOluyorBu",
+ "video": "02-asansor",
+ "girdi": "",
+ "cikti": "analiz/raporlar/02-asansor-2026-12-13.md",
+ "durum": "hata",
+ "baslangic": "2026-12-13T06:30:09",
+ "bitis": "2026-12-13T06:30:11",
+ "sonuc": "You've hit your 5-hour limit · resets 9:10am (Europe/Istanbul) · out of usage credits",
+ "maliyet_usd": 0,
+ "kaynak": "kullanici"
+}

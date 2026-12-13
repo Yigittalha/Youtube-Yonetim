@@ -1,0 +1,35 @@
+{
+  "adaylar": [
+    {
+      "metin": "Sen de buzdolabının soğuk ürettiğini mi sanıyorsun? Yanlış.",
+      "puan": 57,
+      "formul": "Yanlış Bilinen",
+      "not": "8 kelime. Hitap 96, merak 58, bedel 48, özgüllük 40 (en zayıf). Kanalın aha açısını doğrudan söylüyor; mevcut animasyon açılışıyla uyumlu."
+    },
+    {
+      "metin": "Buzdolabının arkası neden sıcak, sen hiç düşündün mü?",
+      "puan": 57,
+      "formul": "Doğrudan Soru",
+      "not": "8 kelime. Özgüllük 34 en zayıf. Bedel puanı 74 kısmen sahte: betik 'düşündün'ü 'düş-' kökü sanıyor. Yoğuşturucu bazı modellerde altta/yanda."
+    },
+    {
+      "metin": "Buzdolabının içinde ne oluyor, biliyor musun?",
+      "puan": 44,
+      "formul": "Gizli Mekanizma",
+      "not": "6 kelime. Bedel 22 en zayıf. Genel bir soru; aha açısını taşımıyor."
+    },
+    {
+      "metin": "Buzdolabı soğuk üretir sanırsın, ama ısı taşır.",
+      "puan": 42,
+      "formul": "Ters Köşe",
+      "not": "7 kelime. Bedel 22 en zayıf. Cevabı ilk saniyede veriyor, merak 41'de kalıyor."
+    },
+    {
+      "metin": "Buzdolabın soğuk üretmiyor. Peki nasıl soğutuyor?",
+      "puan": 40,
+      "formul": "Doğrudan Soru",
+      "not": "6 kelime. Panelde 2026-12-13'te seçilen kanca. Hitap 26 ve bedel 22 düşük; soru kancası testi için tutuldu."
+    }
+  ],
+  "onerilen": 0
+}

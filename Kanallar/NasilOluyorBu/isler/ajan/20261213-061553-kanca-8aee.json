@@ -1,0 +1,15 @@
+{
+ "id": "20261213-061553-kanca-8aee",
+ "ajan": "kanca",
+ "ad": "Kanca adayları",
+ "kanal": "NasilOluyorBu",
+ "video": "02-asansor",
+ "girdi": "",
+ "cikti": "videolar/02-asansor/kancalar.json",
+ "durum": "bitti",
+ "baslangic": "2026-12-13T06:15:53",
+ "bitis": "2026-12-13T06:16:44",
+ "sonuc": "Asansör videosu için 5 kanca adayı yazdım, `hookscore.py --tr` ile puanladım ve puana göre sıralayıp `videolar/02-asansor/kancalar.json` dosyasına kaydettim. Önerilen kanca, kayıtta zaten kullanılan kanca (`onerilen: 0`).\n\n| # | Kanca | Puan | Formül |\n|---|---|---|---|\n| 0 | **Asansörün ipi kopsa bile düşmezsin. Neden?** | **58 (Kullanılabilir)** | İmkânsız iddia + doğrudan soru |\n| 1 | Asansörün ipi kopsa, seni ne durdurur? | 55 (Kullanılabilir) | Doğrudan soru |\n| 2 | Asansörde ipe güveniyorsan, yanlış yere bakıyorsun. | 43 (Zayıf) | Hata / yanlış bilinen |\n| 3 | Seni asansörde tutan şey ip değil. | 41 (Zayıf) | Saf iddia |\n| 4 | 1854'te bir adam asansörünün ipini kestirdi. | 39 (Zayıf) | Köken (Otis) |\n\n- **En iyi iki kanca:** 58 ve 55. İkisinin de en zayıf yanı somutluk (40 ve 34). 3 puanlık fark aracın hata payı içinde kalıyor, bu yüzden kancayı değiştirip sesi yeniden kaydetmeye gerek yok.\n- **Önerilen kancanın formülü:** İmkânsız iddia + soru. \"Düşmezsin\" yanlış gibi duran bir iddia, \"Neden?\" ise soruyu açık bırakıyor. Kanalın \"aha\" açısına (seni ip değil fren durdurur) doğrudan bağlanıyor.\n- **Karar vermen gereken:** `ogrenilenler.md`'deki \"soru mu, iddia mı daha az kaydırılır\" testi için bu videoda iddia+soru kalıbını koruyup testi sıradaki videoya (Otis veya klima) bırakmak mı, yoksa 3. adaydaki saf iddiaya (41 puan) geçmek mi? Saf iddiaya geçersen sesin yeniden kaydedilmesi gerekir.\n- **Dosyalar:** Adaylar `kanca_adaylari.txt` dosyasında. Eski `kancalar.json` silinmedi, `kancalar_onceki.json` olarak yedeklendi. Önceki çalışmadaki görsel analiz bölümü (`analiz`) yeni dosyaya aynen taşındı. Klasörde ayrıca dosyayı yazmak için kullandığım `_kanca_yaz.py` duruyor; artık gerekmiyor, istersen silebilirsin.\n\n**Varsayımlar**\n- Kancalar sıfırdan yazıldı. Ses zaten kayıtlı olduğu için kayıttaki kanca da puanlamaya karşılaştırma ölçütü olarak katıldı.\n- Kancalarda yalnızca `kaynaklar.md`'de doğrulanmış olgular kullanıldı (1854, ipin kesilmesi, freni regülatörün devreye sokması). Kaynağı olmayan rakam kullanılmadı.\n- Puanlar yalnızca bir sezgi. Gerçek karar ilk analiz verilerinden sonra verilmeli.\n\nBöyle mi kalsın, yoksa değiştirelim mi?",
+ "maliyet_usd": 0.4387245999999999,
+ "kaynak": "kullanici"
+}

@@ -1,0 +1,18 @@
+{
+ "dosya": "Köprüyü Bile Bile 15 Santim Kısa Yaptı Sonra Yaz Geldi.mp4",
+ "olusturma": "2026-12-13T05:37:48",
+ "sure_sn": 80.1,
+ "cozunurluk": "720x1280",
+ "dikey": true,
+ "ses_var": true,
+ "kesme_sayisi": 15,
+ "ortalama_plan_suresi_sn": 5.01,
+ "dakikada_kesme": 11.2,
+ "ilk_3sn": {
+  "kesme_sayisi": 0,
+  "ilk_kesme_sn": 11.73,
+  "kenar_yogunlugu": 5.28
+ },
+ "yazi_yogunlugu_tahmini": 7.88,
+ "not": "Kesme: ffmpeg sahne skoru > 0.30. Yazı yoğunluğu OCR değil, kenar yoğunluğuna dayalı yaklaşık değerdir (yüksek = daha çok yazı/çizgi/grafik). Videodan içerik saklanmadı."
+}

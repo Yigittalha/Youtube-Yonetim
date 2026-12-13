@@ -1,0 +1,32 @@
+{
+  "baslik": "Titanik Nasıl Battı? 1 m²'lik Yırtıklar",
+  "baslik_alternatifleri": [
+    "Titanik'i 1 m²'lik Yırtıklar Batırdı",
+    "Titanik'in 16 Su Geçirmez Bölmesi Neden Yetmedi?",
+    "Titanik'i Dev Bir Yarık Mı Batırdı?"
+  ],
+  "kapak_yazisi": "DEV YARIK? DEĞİL.",
+  "aciklama": "Titanik nasıl battı? Buzdağı gövdede dev bir yarık açmadı; toplamı yaklaşık 1 m² olan birkaç ince yırtık açtı.\nTitanik neden battı sorusunun cevabı su geçirmez bölmelerde: deliğin boyu değil, yeri.\n\nGemi 16 su geçirmez bölmeye ayrılmıştı ve öndeki 4 bölme dolsa bile yüzebilirdi. Ama yırtıklar en az 5 bölmeye yayılmıştı. Bölmeleri ayıran perdeler en üst güverteye kadar çıkmıyordu; burun battıkça su perdenin üstünden bir sonraki bölmeye taştı. Çarpışmadan batışa kadar yaklaşık 2 saat 40 dakika geçti.\n\nSıradaki videoda: Titanik'te neden herkese yetecek filika yoktu?\n\nKaynaklar:\n- PBS NOVA – An Unsinkable Ship?: https://www.pbs.org/wgbh/nova/article/unsinkable-ship/\n- British Wreck Commissioner's Inquiry (1912) – Subdivision: https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSubdiv.php\n- British Wreck Commissioner's Inquiry (1912) – Observations: https://www.titanicinquiry.org/BOTInq/BOTReport/botRepObserv.php\n- Edward Wilding ifadesi, British Inquiry: https://www.titanicinquiry.org/BOTInq/BOTInq19Wilding02.php\n- Encyclopedia Titanica – \"Somewhere about 12 square feet\": https://encyclopedia-titanica.org/somewhere-about-12-square-feet.html\n- Wikipedia – Wreck of the Titanic: https://en.wikipedia.org/wiki/Wreck_of_the_Titanic\n- National Geographic: https://www.nationalgeographic.com/history/history-magazine/article/despite-the-warning-iceberg-right-ahead-the-titanic-was-doomed\n- History.com – How long did the Titanic take to sink: https://www.history.com/articles/how-long-titanic-took-to-sink-hours\n\n#titanik #nasıloluyorbu #tarih #shorts",
+  "etiketler": [
+    "titanik",
+    "titanik nasıl battı",
+    "titanik neden battı",
+    "titanik batışı",
+    "titanik buzdağı",
+    "titanik gemisi",
+    "titanic",
+    "rms titanic",
+    "titanic nasıl battı",
+    "su geçirmez bölme",
+    "titanik su geçirmez bölmeler",
+    "gemi nasıl batar",
+    "nasıl oluyor bu"
+  ],
+  "oynatma_listesi": "Araçlar Nasıl Çalışır?",
+  "hedef_sorgular": [
+    "titanik nasıl battı",
+    "titanik neden battı",
+    "titanik su geçirmez bölmeler"
+  ],
+  "notlar": "10 başlık title.py ile puanlandı (aday listesi: baslik_adaylari.txt). Sorgu testi nedeniyle 100 puanlı 'Titanik'i 1 m²'lik Yırtıklar Batırdı' yerine yine 100 puan alan ve 'titanik nasıl battı' sorgusunu birebir içeren başlık seçildi (39 karakter, mobilde kesilmiyor). Kapak yazısı taslaktaki 'DEV YARIK? DEĞİL.' korundu; başlıkla kelime tekrarı yok. '1 m²' toplam açıklıktır (Wilding ~1,1 m², 1996 sonar ~1 m²); tek delik gibi okunmaması için açıklamada 'toplamı' denildi. Yırtık sayısı (5–6) kaynaklar farklı olduğu için verilmedi. Etiketler 13 adet; aranma hacmi verisi yok, gerçekten aranan yazımlar varsayıma dayanıyor. Shorts'ta trafik ağırlıkla akıştan gelir, arama ikincil."
+}

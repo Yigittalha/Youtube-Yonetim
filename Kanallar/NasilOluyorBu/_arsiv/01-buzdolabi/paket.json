@@ -1,0 +1,33 @@
+{
+  "baslik": "Buzdolabı Nasıl Çalışır? 4 Adımda Soğutma Döngüsü",
+  "baslik_alternatifleri": [
+    "Buzdolabının Arkası Neden Sıcak?",
+    "Buzdolabı Soğutmaz, Isı Taşır: 4 Adımda Döngü",
+    "Buzdolabı Aslında Bir Isı Pompası"
+  ],
+  "kapak_yazisi": "SOĞUK ÜRETMEZ",
+  "aciklama": "Buzdolabı nasıl çalışır, nasıl soğutur? Kısa cevap: soğuk üretmez, içerideki ısıyı alıp dışarı taşır.\nBuharlaşma, sıkıştırma, yoğuşma, basınç düşmesi: buzdolabının soğutma döngüsü 4 adımda.\n\nSoğutucu akışkan buzdolabının içinde buharlaşırken ısıyı emer. Kompresör gazı sıkıştırıp sıcaklığını artırır, yoğuşturucu borular bu ısıyı odaya verir ve gaz yeniden sıvıya döner. Kılcal boru basıncı düşürür, sıvı soğur ve döngü yeniden başlar. Yani buzdolabı bir ısı pompasıdır; arkasının ya da yanlarının sıcak olmasının nedeni de bu.\n\nKaynaklar:\n- Penn State EGEE 102 — 6.4 Refrigerators: https://courses.ems.psu.edu/egee102/book/export/html/2402\n- US 6438978 (USPTO): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6438978\n- US 4910972 (USPTO): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4910972\n- US 5904049 (USPTO): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5904049\n\n#buzdolabı #nasılçalışır #bilim #fizik #shorts",
+  "etiketler": [
+    "buzdolabı nasıl çalışır",
+    "buzdolabı nasıl soğutur",
+    "buzdolabi nasil calisir",
+    "buzdolabı",
+    "buzdolabı kompresörü",
+    "kompresör nasıl çalışır",
+    "soğutma döngüsü",
+    "buhar sıkıştırmalı soğutma",
+    "ısı pompası",
+    "soğutucu akışkan",
+    "kılcal boru",
+    "yoğuşturucu",
+    "buzdolabının arkası neden sıcak",
+    "nasıl oluyor bu"
+  ],
+  "oynatma_listesi": "Evdeki Aletler Nasıl Çalışır?",
+  "hedef_sorgular": [
+    "buzdolabı nasıl çalışır",
+    "buzdolabı nasıl soğutur",
+    "buzdolabı soğutma döngüsü"
+  ],
+  "notlar": "title.py bu ortamda çalıştırılamadı (python Windows Store kısayoluna düşüyor, py onay istiyor); 10 başlık aracın kurallarıyla elle puanlandı: kazanan 94/100 (kapakla birlikte 98), tek sorun 40 karakter üstü (mobilde 'Buzdolabı Nasıl Çalışır? 4 Adımda...' görünür, konu korunuyor). Kapak yazısı animasyonun açılış kartıyla aynı ve başlıkla kelime paylaşmıyor. Arama hacmi verisi yok; sorgular ve etiketler tahmine dayalı. Klima bilgisi kaynaklanmadığı için açıklamaya konmadı. Başlık 'nasıl çalışır' sorusunu soruyor, kanca ise iddia ('soğuk üretmiyor'); 01 iddia kancası testi olduğu için bu bilinçli bırakıldı."
+}

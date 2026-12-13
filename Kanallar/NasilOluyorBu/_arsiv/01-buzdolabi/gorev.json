@@ -1,0 +1,30 @@
+{
+  "video": "01-buzdolabi",
+  "scene": "buzdolabi",
+  "brand": "NASIL OLUYOR BU?",
+  "font": "Poppins",
+  "sentences": [
+    "Buzdolabı aslında soğuk üretmiyor.",
+    "O sadece ısıyı içeriden alıp dışarı taşıyor.",
+    "İçindeki soğutucu sıvı buharlaşırken ısıyı emer.",
+    "Kompresör gazı sıkıştırır ve sıcaklığını artırır.",
+    "Arkadaki borularda ısı odaya verilir ve gaz yeniden sıvıya döner.",
+    "Kılcal boru basıncı düşürür, sıvı yine soğur ve döngü tekrar başlar.",
+    "Yani buzdolabı bir ısı pompasıdır. Arkası sıcaksa nedeni budur.",
+    "Klima da aynı mantıkla çalışır. Sıradaki videoda onu anlatacağım."
+  ],
+  "min_dur": [2.8, 3.4, 3.6, 3.4, 4.2, 4.6, 4.2, 4.0],
+  "stages": [
+    {"active": [], "head": null},
+    {"active": ["evap", "cond"], "head": "ISI TAŞINIR"},
+    {"active": ["evap"], "head": "1 · BUHARLAŞMA"},
+    {"active": ["comp"], "head": "2 · SIKIŞTIRMA"},
+    {"active": ["cond"], "head": "3 · YOĞUŞMA"},
+    {"active": ["valve"], "head": "4 · BASINÇ DÜŞER"},
+    {"active": ["evap", "comp", "cond", "valve"], "head": "ISI POMPASI"},
+    {"active": [], "head": null}
+  ],
+  "head_colors": {"ISI TAŞINIR": [255, 209, 102]},
+  "hook_words": [["BUZDOLABI", "WHITE"], ["SOĞUK", "BLUE"], ["ÜRETMEZ", "HOT"]],
+  "cta": {"label": "SIRADAKİ VİDEO", "line1": "KLİMA NASIL", "line2": "SOĞUTUR?"}
+}

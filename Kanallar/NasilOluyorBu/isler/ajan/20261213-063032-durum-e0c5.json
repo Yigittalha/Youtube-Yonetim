@@ -1,0 +1,15 @@
+{
+ "id": "20261213-063032-durum-e0c5",
+ "ajan": "durum",
+ "ad": "Durumu güncelle (Claude notları)",
+ "kanal": "NasilOluyorBu",
+ "video": null,
+ "girdi": "",
+ "cikti": "kanal/durum.md",
+ "durum": "hata",
+ "baslangic": "2026-12-13T06:30:32",
+ "bitis": "2026-12-13T06:30:34",
+ "sonuc": "You've hit your 5-hour limit · resets 9:10am (Europe/Istanbul) · out of usage credits",
+ "maliyet_usd": 0,
+ "kaynak": "kullanici"
+}

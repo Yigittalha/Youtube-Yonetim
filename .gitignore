@@ -1,0 +1,22 @@
+# Gizli anahtarlar (YouTube API)
+panel/client_secret.json
+panel/token.json
+client_secret*.json
+token*.json
+
+# Yerel veri ve geçici dosyalar
+Kanallar/*/panel.db
+__pycache__/
+*.part.mp4
+*_p1.mp4
+*_p2.mp4
+*_silent.mp4
+*_parts.txt
+
+# Referans videolar başkalarına ait: yalnızca yapı özeti (stil_ozeti.json) tutulur
+Kanallar/*/referans/*.mp4
+Kanallar/*/referans/*.mov
+Kanallar/*/referans/*.webm
+
+# Ses kurgusunun ara dosyası
+_anlatim_zamanli.wav

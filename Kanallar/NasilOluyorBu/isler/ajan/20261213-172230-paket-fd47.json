@@ -1,0 +1,15 @@
+{
+ "id": "20261213-172230-paket-fd47",
+ "ajan": "paket",
+ "ad": "Başlık, açıklama ve etiketler",
+ "kanal": "NasilOluyorBu",
+ "video": "03-titanik",
+ "girdi": "",
+ "cikti": "videolar/03-titanik/paket.json",
+ "durum": "bitti",
+ "baslangic": "2026-12-13T17:22:30",
+ "bitis": "2026-12-13T17:23:56",
+ "sonuc": "Titanik videosunun başlığını, açıklamasını ve etiketlerini yazdım. `paket.json` geçerli JSON olarak okunuyor; başlık 39 karakter, kapak yazısı 3 kelime, 13 etiket var.\n\n- **Başlık:** \"Titanik Nasıl Battı? 1 m²'lik Yırtıklar\". 10 aday yazıp hepsini `title.py` ile kontrol ettim; bu başlık kapak yazısıyla birlikte 100/100 aldı. Sorgu testine göre \"Titanik'i 1 m²'lik Yırtıklar Batırdı\" yerine bunu seçtim, çünkü \"titanik nasıl battı\" aramasını birebir içeriyor.\n- **Alternatifler:** \"Titanik'i 1 m²'lik Yırtıklar Batırdı\", \"Titanik'in 16 Su Geçirmez Bölmesi Neden Yetmedi?\" ve \"Titanik'i Dev Bir Yarık Mı Batırdı?\".\n- **Kapak yazısı:** Taslaktaki \"DEV YARIK? DEĞİL.\" kaldı; başlıktaki kelimeleri tekrar etmiyor.\n- **Açıklama:** İlk iki satırda \"Titanik nasıl battı\" ve \"Titanik neden battı\" geçiyor. Sonra mekanizma ve sıradaki filika videosu geliyor. 8 kaynağın hepsi `kaynaklar.md`'den alındı. Sonda 4 hashtag var.\n- **Oynatma listesi:** \"Araçlar Nasıl Çalışır?\". Hedef sorgular \"titanik nasıl battı\", \"titanik neden battı\" ve \"titanik su geçirmez bölmeler\".\n- **Dosyalar:** `Kanallar/NasilOluyorBu/videolar/03-titanik/paket.json` ve `paket.md` (kapak brifi ve sorgu testi tablosu dahil). 10 başlık adayı `baslik_adaylari.txt` içinde.\n\n**Senin karar vermen gerekenler:**\n1. Başlık: arama için \"Nasıl Battı?\" mı olsun, yoksa daha merak uyandıran \"Titanik'i 1 m²'lik Yırtıklar Batırdı\" mı?\n2. Batış süresi (2 saat 40 dakika) kaynakta doğrulanmış ama senaryoda yok. Açıklamada kalsın mı?\n3. Filika videosu bu videodan en geç 3 gün sonra yayınlanmalı (köprü kuralı); bunu planına ekle.\n\n**Varsayımlar**\n- Etiketlerin gerçekten bu yazımlarla arandığını varsaydım; elimde arama hacmi verisi yok.\n- \"1 m²\" tek bir delik değil, yırtıkların toplam açıklığı. Açıklamada bunu \"toplamı\" diye belirttim.\n- Shorts'ta izlenme çoğunlukla akıştan gelir; aramayı ikincil kanal olarak düşündüm.\n\nYayına hazır mı, yoksa değiştirelim mi?",
+ "maliyet_usd": 0.6058266,
+ "kaynak": "kullanici"
+}

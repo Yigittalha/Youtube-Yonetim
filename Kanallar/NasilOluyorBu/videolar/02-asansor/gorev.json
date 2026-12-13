@@ -1,0 +1,30 @@
+{
+  "video": "02-asansor",
+  "scene": "asansor",
+  "brand": "NASIL OLUYOR BU?",
+  "font": "Poppins",
+  "sentences": [
+    "Asansörün ipi kopsa bile düşmezsin. Neden?",
+    "Çoğumuz kabini tek bir ipin taşıdığını sanırız.",
+    "Oysa halatlı asansörler birden fazla çelik halata asılıdır.",
+    "Ama asıl güvenlik halatlarda değil, yukarıdaki hız regülatöründe.",
+    "Kabin normalden hızlı inmeye başlarsa, regülatör kendi ipini kilitler.",
+    "Kilitlenen ip, kabindeki fren takozlarını çeker ve takozlar raylara kenetlenir.",
+    "Yani seni durduran ip değil, raylara tutunan kabinin kendi freni.",
+    "Bu fikri ilk gösteren adam, 1854'te kendi asansörünün ipini herkesin önünde kestirdi. O hikâye bir sonraki videoda."
+  ],
+  "min_dur": [3.2, 3.2, 3.8, 4.0, 4.4, 5.0, 4.2, 7.0],
+  "stages": [
+    {"head": null},
+    {"head": "SANDIĞIMIZ"},
+    {"head": "1 · ÇOKLU HALAT"},
+    {"head": "2 · HIZ REGÜLATÖRÜ"},
+    {"head": "3 · İP KİLİTLENİR"},
+    {"head": "4 · FREN KENETLENİR"},
+    {"head": "İP DEĞİL, FREN"},
+    {"head": null}
+  ],
+  "head_colors": {"İP DEĞİL, FREN": [255, 209, 102], "SANDIĞIMIZ": [200, 235, 255]},
+  "hook_words": [["İPİ KOPSA BİLE", "WHITE"], ["DÜŞMEZSİN", "HOT"], ["NEDEN?", "YELLOW"]],
+  "cta": {"label": "SIRADAKİ VİDEO", "line1": "1854'TE İPİNİ", "line2": "KESTİREN ADAM"}
+}

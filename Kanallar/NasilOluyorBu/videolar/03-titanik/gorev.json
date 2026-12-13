@@ -1,0 +1,220 @@
+{
+  "video": "03-titanik",
+  "scene": "titanik",
+  "brand": "NASIL OLUYOR BU?",
+  "font": "Poppins",
+  "sentences": [
+    "Titanik'i dev bir yarık batırdı sanıyorsun. Değil.",
+    "Buzdağı birkaç ince yırtık açtı; toplamı bir metrekare kadardı.",
+    "Gemi on altı su geçirmez bölmeye ayrılmıştı.",
+    "Öndeki dördü dolsa bile yüzebilirdi.",
+    "Ama yırtıklar en az beş bölmeye yayılmıştı.",
+    "Ve duvarlar en üst güverteye kadar çıkmıyordu; burun battıkça su üstten bir sonrakine taştı.",
+    "Yani Titanik'i deliğin boyu değil, yeri batırdı.",
+    "Peki neden herkese yetecek filika yoktu? Bir sonraki videoda."
+  ],
+  "min_dur": [
+    3.713,
+    4.745,
+    3.185,
+    2.725,
+    3.302,
+    6.385,
+    3.547,
+    5.748
+  ],
+  "stages": [
+    {
+      "head": null
+    },
+    {
+      "head": "EFSANE DEĞİL, GERÇEK"
+    },
+    {
+      "head": "1 · 16 BÖLME"
+    },
+    {
+      "head": "2 · DÖRT BÖLME KURALI"
+    },
+    {
+      "head": "3 · BEŞİNCİ BÖLME"
+    },
+    {
+      "head": "4 · DUVARLAR KISA"
+    },
+    {
+      "head": "BOYU DEĞİL, YERİ"
+    },
+    {
+      "head": null
+    }
+  ],
+  "head_colors": {
+    "BOYU DEĞİL, YERİ": [
+      255,
+      209,
+      102
+    ]
+  },
+  "hook_words": [
+    [
+      "TİTANİK'İ",
+      "WHITE"
+    ],
+    [
+      "DEV BİR YARIK",
+      "HOT"
+    ],
+    [
+      "MI BATIRDI?",
+      "YELLOW"
+    ]
+  ],
+  "cta": {
+    "label": "SIRADAKİ VİDEO",
+    "line1": "FİLİKALAR",
+    "line2": "NEDEN YETMEDİ?"
+  },
+  "segmentler": [
+    [
+      0.0,
+      2.24,
+      "Titanik'i dev bir yarık batırdı sanıyorsun."
+    ],
+    [
+      2.77,
+      3.13,
+      "Değil."
+    ],
+    [
+      4.07,
+      6.02,
+      "Buzdağı birkaç ince yırtık açtı;"
+    ],
+    [
+      6.37,
+      7.99,
+      "toplamı bir metrekare kadardı."
+    ],
+    [
+      8.75,
+      11.22,
+      "Gemi on altı su geçirmez bölmeye ayrılmıştı."
+    ],
+    [
+      11.94,
+      13.94,
+      "Öndeki dördü dolsa bile yüzebilirdi."
+    ],
+    [
+      14.67,
+      17.2,
+      "Ama yırtıklar en az beş bölmeye yayılmıştı."
+    ],
+    [
+      17.99,
+      20.43,
+      "Ve duvarlar en üst güverteye kadar çıkmıyordu;"
+    ],
+    [
+      20.94,
+      23.63,
+      "burun battıkça su üstten bir sonrakine taştı."
+    ],
+    [
+      24.33,
+      27.07,
+      "Yani Titanik'i deliğin boyu değil, yeri batırdı."
+    ],
+    [
+      27.91,
+      30.18,
+      "Peki neden herkese yetecek filika yoktu?"
+    ],
+    [
+      30.83,
+      31.95,
+      "Bir sonraki videoda."
+    ]
+  ],
+  "ses_kurgu": {
+    "ek_sessizlik": {
+      "0": 0.15,
+      "1": 0.45,
+      "3": 0.35,
+      "4": 0.25,
+      "5": 0.25,
+      "6": 0.3,
+      "7": 0.1,
+      "8": 0.3,
+      "9": 0.45,
+      "10": 0.2
+    },
+    "son_bekleme": 1.4,
+    "fon_db": -30,
+    "efekt_db": 0,
+    "not": "ek_sessizlik: parça no (segmentler_ham sırası, 0'dan) → o parçadan sonra eklenecek saniye"
+  },
+  "segmentler_ham": [
+    [
+      0.0,
+      2.24,
+      "Titanik'i dev bir yarık batırdı sanıyorsun."
+    ],
+    [
+      2.62,
+      2.98,
+      "Değil."
+    ],
+    [
+      3.47,
+      5.42,
+      "Buzdağı birkaç ince yırtık açtı;"
+    ],
+    [
+      5.77,
+      7.39,
+      "toplamı bir metrekare kadardı."
+    ],
+    [
+      7.8,
+      10.27,
+      "Gemi on altı su geçirmez bölmeye ayrılmıştı."
+    ],
+    [
+      10.74,
+      12.74,
+      "Öndeki dördü dolsa bile yüzebilirdi."
+    ],
+    [
+      13.22,
+      15.75,
+      "Ama yırtıklar en az beş bölmeye yayılmıştı."
+    ],
+    [
+      16.24,
+      18.68,
+      "Ve duvarlar en üst güverteye kadar çıkmıyordu;"
+    ],
+    [
+      19.09,
+      21.78,
+      "burun battıkça su üstten bir sonrakine taştı."
+    ],
+    [
+      22.18,
+      24.92,
+      "Yani Titanik'i deliğin boyu değil, yeri batırdı."
+    ],
+    [
+      25.31,
+      27.58,
+      "Peki neden herkese yetecek filika yoktu?"
+    ],
+    [
+      28.03,
+      29.15,
+      "Bir sonraki videoda."
+    ]
+  ]
+}
